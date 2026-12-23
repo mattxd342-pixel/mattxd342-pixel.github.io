@@ -2,358 +2,85 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f4f0">
-  <meta name="description" content="Portfolio de diseño y desarrollo web. Proyectos digitales con personalidad.">
-  <title>Portfolio — Diseño web</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Selected Projects</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #f5f4f0;
-      --text: #20211f;
-      --muted: #777873;
-      --line: #deddd7;
-      --accent: #9a6849;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: "DM Sans", sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1120px, 88%);
-      margin: auto;
-    }
-
-    header {
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .logo {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -1px;
-    }
-
-    nav {
-      display: flex;
-      gap: 32px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    nav a:hover {
-      color: var(--text);
-    }
-
-    .hero {
-      padding: 125px 0 115px;
-      max-width: 850px;
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--accent);
-      margin-bottom: 28px;
-    }
-
-    h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(52px, 8vw, 94px);
-      line-height: 1.04;
-      font-weight: 500;
-      letter-spacing: -3px;
-    }
-
-    .hero p {
-      max-width: 510px;
-      margin-top: 30px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 35px;
-    }
-
-    .section-heading h2 {
-      font-family: "Playfair Display", serif;
-      font-size: 38px;
-      font-weight: 500;
-    }
-
-    .section-heading span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 55px 28px;
-      padding-bottom: 125px;
-    }
-
-    .project-image {
-      width: 100%;
-      aspect-ratio: 1.45;
-      overflow: hidden;
-      background: #e7e4dc;
-      margin-bottom: 19px;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .7s ease;
-    }
-
-    .project:hover img {
-      transform: scale(1.045);
-    }
-
-    .project h3 {
-      font-family: "Playfair Display", serif;
-      font-size: 27px;
-      font-weight: 500;
-    }
-
-    .project p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 5px;
-    }
-
-    .about {
-      border-top: 1px solid var(--line);
-      padding: 85px 0;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 70px;
-    }
-
-    .about h2 {
-      font-family: "Playfair Display", serif;
-      font-size: 48px;
-      font-weight: 500;
-      line-height: 1.1;
-    }
-
-    .about p {
-      color: var(--muted);
-      max-width: 520px;
-      font-size: 15px;
-    }
-
-    .contact {
-      background: #242522;
-      color: #f5f4f0;
-      padding: 90px 0;
-    }
-
-    .contact h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(42px, 7vw, 76px);
-      font-weight: 500;
-      line-height: 1.1;
-      max-width: 700px;
-    }
-
-    .contact p {
-      color: #b7b7af;
-      margin: 22px 0 30px;
-    }
-
-    .contact-link {
-      display: inline-block;
-      border-bottom: 1px solid #b7b7af;
-      padding-bottom: 5px;
-    }
-
-    footer {
-      padding: 25px 0;
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media (max-width: 700px) {
-      header {
-        height: 70px;
-      }
-
-      nav {
-        gap: 15px;
-        font-size: 12px;
-      }
-
-      .hero {
-        padding: 90px 0;
-      }
-
-      h1 {
-        letter-spacing: -2px;
-      }
-
-      .projects {
-        grid-template-columns: 1fr;
-        gap: 38px;
-      }
-
-      .about {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding: 65px 0;
-      }
-
-      .section-heading h2 {
-        font-size: 32px;
-      }
-
-      footer {
-        gap: 15px;
-        flex-wrap: wrap;
-      }
-    }
-  </style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f8f8f6;color:#242421;font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:88%;max-width:1300px;margin:auto}
+header{height:85px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e7e2}
+.logo{font-size:19px;font-weight:600;letter-spacing:-1px}
+header a:last-child{font-size:13px;color:#777}
+.intro{padding:90px 0 65px}
+.intro p{font-size:13px;color:#888;margin-bottom:17px}
+h1{font-size:clamp(35px,5vw,62px);font-weight:400;letter-spacing:-3px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:55px 25px;padding-bottom:100px}
+.art img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover;background:#e9e7e1;transition:opacity .3s}
+.art:hover img{opacity:.86}
+.art h2{font-size:17px;font-weight:500;margin-top:16px}
+.art p{font-size:12px;color:#92928c;margin-top:4px}
+footer{border-top:1px solid #e8e7e2;padding:25px 0;display:flex;justify-content:space-between;font-size:12px;color:#888}
+@media(max-width:650px){
+ .wrap{width:90%}
+ header{height:70px}
+ .intro{padding:65px 0 45px}
+ .gallery{grid-template-columns:1fr;gap:38px;padding-bottom:65px}
+ h1{letter-spacing:-2px}
+}
+</style>
 </head>
-
 <body>
-  <div class="container">
-    <header>
-      <a class="logo" href="#">portfolio.</a>
-      <nav>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-    </header>
+<div class="wrap">
+<header>
+<a class="logo" href="#">portfolio.</a>
+<a href="mailto:tuemail@ejemplo.com">Contacto ↗</a>
+</header>
 
-    <main>
-      <section class="hero">
-        <div class="eyebrow">Diseño digital · Desarrollo web</div>
-        <h1>Ideas con personalidad. Experiencias digitales.</h1>
-        <p>
-          Diseño y desarrollo páginas web que combinan estética,
-          identidad y funcionalidad. Cada proyecto es una oportunidad
-          para crear algo diferente.
-        </p>
-      </section>
+<section class="intro">
+<p>DISEÑO Y DESARROLLO WEB</p>
+<h1>Proyectos seleccionados.</h1>
+</section>
 
-      <section id="proyectos">
-        <div class="section-heading">
-          <h2>Proyectos seleccionados</h2>
-          <span>01 — 05</span>
-        </div>
+<main class="gallery">
+<a class="art" href="#">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200" alt="Atelier Norte">
+<h2>Atelier Norte</h2>
+<p>Arquitectura e interiorismo</p>
+</a>
 
-        <div class="projects">
-          <a class="project" href="#" target="_blank">
-            <div class="project-image">
-              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000" alt="Interiorismo contemporáneo">
-            </div>
-            <h3>Atelier Norte</h3>
-            <p>Arquitectura · Interiorismo</p>
-          </a>
+<a class="art" href="#">
+<img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200" alt="Maison Serein">
+<h2>Maison Serein</h2>
+<p>Hotel boutique</p>
+</a>
 
-          <a class="project" href="#" target="_blank">
-            <div class="project-image">
-              <img src="https://images.unsplash.com/photo-151宿" alt="Hotel mediterráneo">
-            </div>
-            <h3>Maison Serein</h3>
-            <p>Hospitalidad · Hotel boutique</p>
-          </a>
+<a class="art" href="#">
+<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200" alt="Nexo Fisioterapia">
+<h2>Nexo Fisioterapia</h2>
+<p>Salud y bienestar</p>
+</a>
 
-          <a class="project" href="#" target="_blank">
-            <div class="project-image">
-              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000" alt="Espacio de fisioterapia">
-            </div>
-            <h3>Nexo Fisioterapia</h3>
-            <p>Salud · Bienestar</p>
-          </a>
+<a class="art" href="#">
+<img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1200" alt="Otra Lengua">
+<h2>Otra Lengua</h2>
+<p>Escuela de idiomas</p>
+</a>
 
-          <a class="project" href="#" target="_blank">
-            <div class="project-image">
-              <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1000" alt="Aprendizaje de idiomas">
-            </div>
-            <h3>Otra Lengua</h3>
-            <p>Educación · Idiomas</p>
-          </a>
+<a class="art" href="#">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200" alt="La Sobremesa">
+<h2>La Sobremesa</h2>
+<p>Restaurante contemporáneo</p>
+</a>
+</main>
 
-          <a class="project" href="#" target="_blank">
-            <div class="project-image">
-              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000" alt="Restaurante contemporáneo">
-            </div>
-            <h3>La Sobremesa</h3>
-            <p>Restauración · Gastronomía</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="about" id="sobre-mi">
-        <h2>Diseño con intención.</h2>
-        <p>
-          Me interesa crear webs que no parezcan hechas con una plantilla.
-          Trabajo explorando ideas, estilos visuales y nuevas herramientas
-          para construir experiencias digitales con identidad propia.
-          Este portfolio reúne proyectos conceptuales y experimentos
-          de diseño y desarrollo web.
-        </p>
-      </section>
-    </main>
-  </div>
-
-  <section class="contact" id="contacto">
-    <div class="container">
-      <h2>¿Tienes una idea en mente?</h2>
-      <p>Hablemos sobre lo que podemos crear.</p>
-      <a class="contact-link" href="mailto:tuemail@ejemplo.com">
-        Escríbeme por email
-      </a>
-    </div>
-  </section>
-
-  <div class="container">
-    <footer>
-      <span>Portfolio · 2026</span>
-      <span>Diseño y desarrollo web</span>
-    </footer>
-  </div>
+<footer>
+<span>Portfolio · 2026</span>
+<span>Proyectos conceptuales</span>
+</footer>
+</div>
 </body>
 </html>
-
