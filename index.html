@@ -11,199 +11,284 @@
 
 <style>
 :root{
- --bg:#f5f4f0;--paper:#fbfaf7;--ink:#25251f;
- --muted:#85857d;--line:#e4e2db;--accent:#987052;
+ --bg:#f5f4f0;
+ --ink:#292923;
+ --muted:#85847c;
+ --line:#deddd5;
+ --accent:#987052;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+body{
+ background:var(--bg);color:var(--ink);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
 button,a{font:inherit;color:inherit}
 button{cursor:pointer}
 a{text-decoration:none}
-.page{width:min(1040px,90%);margin:auto}
+
+.page{width:min(1100px,90%);margin:auto}
 
 /* HEADER */
 header{
- height:76px;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid var(--line)
+ height:75px;display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
 }
-.logo{font-size:16px;font-weight:700;letter-spacing:-.7px}
+.logo{font-size:15px;font-weight:700;letter-spacing:-.7px}
 .header-right{display:flex;align-items:center;gap:25px}
 .header-right a,.language button{
- font-size:12px;color:var(--muted);background:none;border:0
+ font-size:11px;color:var(--muted);
+ background:none;border:0;
 }
+.header-right a:hover,.language button:hover{color:var(--ink)}
 .language{display:flex;gap:7px;align-items:center}
 .language button.active{color:var(--ink);font-weight:700}
 
 /* INTRO */
-.intro{text-align:center;padding:95px 0 65px}
+.intro{
+ text-align:center;
+ padding:83px 0 35px;
+}
 .intro small{
- font-size:10px;letter-spacing:2px;text-transform:uppercase;
- color:var(--accent)
+ font-size:10px;letter-spacing:2px;
+ text-transform:uppercase;color:var(--accent);
 }
 .intro h1{
- font-family:'Playfair Display',serif;font-weight:500;
- font-size:clamp(42px,6vw,65px);letter-spacing:-2px;
- line-height:1.12;margin-top:18px
+ font-family:'Playfair Display',serif;
+ font-size:clamp(39px,6vw,65px);
+ font-weight:500;letter-spacing:-2px;
+ line-height:1.12;margin-top:16px;
 }
 .intro p{
- max-width:440px;margin:17px auto 0;color:var(--muted);
- font-size:13px;line-height:1.8
+ max-width:430px;margin:15px auto 0;
+ font-size:12px;line-height:1.8;color:var(--muted);
 }
 
-/* WORK */
-.work{padding-bottom:100px}
-.section-label{
- text-align:center;font-size:10px;letter-spacing:1.6px;
- color:var(--muted);text-transform:uppercase;margin-bottom:25px
+/* GALLERY */
+.gallery{
+ min-height:610px;
+ display:flex;flex-direction:column;
+ align-items:center;
+ padding:25px 0 75px;
 }
-.thumbnails{
- display:flex;justify-content:center;gap:12px;
- margin-bottom:30px
+.gallery-caption{
+ font-size:10px;letter-spacing:1.5px;
+ color:var(--muted);text-transform:uppercase;
+ margin-bottom:25px;
 }
-.thumb{
- width:92px;height:76px;border:1px solid var(--line);
- border-radius:15px;background:#e8e6df;
- overflow:hidden;position:relative;
+.artwork{
+ width:min(760px,100%);
+ position:relative;
+ display:flex;flex-direction:column;
+ align-items:center;
+}
+.artwork-image{
+ width:100%;
+ height:clamp(260px,43vw,455px);
+ position:relative;
+ border-radius:17px;
+ overflow:hidden;
+ background:#e2dfd7;
+ box-shadow:0 18px 55px rgba(40,38,30,.09);
+ transform:translateY(0);
+ animation:float 7s ease-in-out infinite;
+ transition:box-shadow .4s,transform .5s;
+}
+.artwork-image:hover{
+ box-shadow:0 25px 65px rgba(40,38,30,.13);
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-8px)}
+}
+.artwork-image:before{
+ content:"";
+ position:absolute;inset:0;
+ background:var(--art-background);
+ transition:background .5s;
+}
+.artwork-image:after{
+ content:"";
+ position:absolute;inset:0;
+ background:linear-gradient(140deg,rgba(255,255,255,.17),transparent 55%);
+ pointer-events:none;
+}
+.artwork-image img{
+ position:absolute;inset:0;
+ width:100%;height:100%;
+ object-fit:cover;
+ z-index:1;
+ opacity:0;
+ transition:opacity .5s;
+}
+.artwork-image.has-photo img{opacity:1}
+.artwork-placeholder{
+ position:absolute;inset:0;
+ display:flex;align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ z-index:1;text-align:center;
+}
+.artwork-placeholder small{
+ font-size:10px;letter-spacing:3px;
+ color:rgba(35,35,30,.5);
+}
+.artwork-placeholder strong{
+ font-family:'Playfair Display',serif;
+ font-weight:500;
+ font-size:clamp(35px,7vw,72px);
+ letter-spacing:-2px;
+ margin-top:12px;color:rgba(35,35,30,.8);
+}
+.artwork-number{
+ position:absolute;bottom:19px;left:22px;
+ z-index:2;font-size:10px;
+ color:rgba(35,35,30,.55);
+}
+.project-heading{
+ text-align:center;margin-top:33px;
+ transition:opacity .3s,transform .3s;
+}
+.project-heading h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(28px,4vw,40px);
+ font-weight:500;letter-spacing:-.7px;
+}
+.project-heading p{
+ color:var(--muted);font-size:11px;margin-top:7px;
+}
+.project-heading.changing{opacity:0;transform:translateY(8px)}
+
+/* SELECTOR */
+.selector{
+ display:flex;align-items:center;
+ justify-content:center;gap:17px;
+ margin-top:27px;
+}
+.selector button{
+ width:9px;height:9px;border:0;
+ border-radius:50%;background:#c9c7bd;
+ transition:width .3s,background .3s,transform .3s;
+}
+.selector button:hover{transform:scale(1.3)}
+.selector button.active{
+ width:27px;border-radius:20px;background:var(--ink);
+}
+.gallery-controls{
  display:flex;align-items:center;justify-content:center;
- transition:border .25s,transform .25s,background .25s;
+ gap:28px;margin-top:22px;
 }
-.thumb:hover{transform:translateY(-3px)}
-.thumb.active{
- border:2px solid var(--ink);background:#dedbd2
+.gallery-controls button{
+ border:0;background:none;color:var(--muted);
+ font-size:11px;transition:color .2s;
 }
-.thumb span{font-size:12px;color:#77766f;font-weight:600}
-.thumb.active span{color:var(--ink)}
-.selected{
- background:var(--paper);border:1px solid var(--line);
- border-radius:22px;padding:35px;
- display:grid;grid-template-columns:1.1fr .9fr;
- gap:35px;align-items:center;
- transition:opacity .25s,transform .25s
+.gallery-controls button:hover{color:var(--ink)}
+.gallery-controls .more{
+ color:var(--ink);border-bottom:1px solid var(--ink);
+ padding-bottom:4px;
 }
-.selected.changing{opacity:.3;transform:translateY(5px)}
-.preview{
- background:#e9e7e0;border-radius:15px;
- aspect-ratio:1.35;display:flex;align-items:center;
- justify-content:center;position:relative;overflow:hidden
-}
-.preview-inner{text-align:center;padding:20px}
-.preview-inner span{
- font-size:10px;letter-spacing:2px;color:#929087
-}
-.preview-inner strong{
- display:block;font-family:'Playfair Display',serif;
- font-size:clamp(27px,4vw,43px);font-weight:500;
- margin-top:10px
-}
-.preview-index{
- position:absolute;bottom:15px;left:17px;
- color:#929087;font-size:10px
-}
-.project-info{padding:10px 0}
-.project-info small{
- color:var(--accent);font-size:10px;
- letter-spacing:1.5px;text-transform:uppercase
-}
-.project-info h2{
- font-family:'Playfair Display',serif;font-weight:500;
- font-size:clamp(29px,4vw,43px);letter-spacing:-1px;
- margin-top:13px
-}
-.project-info p{
- color:var(--muted);font-size:13px;line-height:1.8;
- margin-top:13px;max-width:330px
-}
-.project-actions{
- display:flex;align-items:center;gap:10px;
- margin-top:25px;flex-wrap:wrap
-}
-.primary{
- background:var(--ink);color:white;border:1px solid var(--ink);
- border-radius:30px;padding:12px 19px;font-size:11px;
- transition:background .2s,transform .2s
-}
-.primary:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
-.secondary{
- border:1px solid var(--line);background:transparent;
- border-radius:30px;padding:12px 18px;font-size:11px
-}
-.secondary:hover{background:var(--bg)}
-.project-count{text-align:center;font-size:11px;color:var(--muted);margin-top:22px}
-.nav-projects{display:flex;justify-content:center;gap:12px;margin-top:16px}
-.nav-projects button{
- width:38px;height:38px;border:1px solid var(--line);
- border-radius:50%;background:transparent;transition:background .2s
-}
-.nav-projects button:hover{background:var(--ink);color:white}
 
-/* PROJECT DETAIL */
+/* DETAIL */
 .detail{
- display:none;padding:75px 0 95px;
- border-top:1px solid var(--line);scroll-margin-top:30px
+ max-height:0;opacity:0;overflow:hidden;
+ transition:max-height .7s ease,opacity .45s ease,padding .45s ease;
+ border-top:1px solid transparent;
 }
-.detail.open{display:block;animation:show .4s ease}
-@keyframes show{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.detail-header{
- display:flex;justify-content:space-between;align-items:center;
- margin-bottom:28px
+.detail.open{
+ max-height:1100px;opacity:1;
+ padding:65px 0 85px;
+ border-top-color:var(--line);
 }
-.detail-header small{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
-.close{
- border:0;background:none;color:var(--muted);font-size:12px
+.detail-content{
+ width:min(700px,100%);margin:auto;text-align:center;
+}
+.detail small{
+ font-size:10px;letter-spacing:1.5px;
+ color:var(--accent);text-transform:uppercase;
 }
 .detail h2{
- font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,60px);
- font-weight:500;letter-spacing:-1.5px
+ font-family:'Playfair Display',serif;
+ font-size:clamp(35px,5vw,53px);
+ font-weight:500;margin-top:15px;
 }
-.detail-desc{
- max-width:650px;font-size:13px;line-height:1.9;
- color:var(--muted);margin:16px 0 35px
+.detail-description{
+ max-width:570px;margin:16px auto 30px;
+ font-size:13px;line-height:1.9;color:var(--muted);
 }
-.version-title{
- font-size:10px;text-transform:uppercase;letter-spacing:1.5px;
- color:var(--muted);margin-bottom:14px
+.detail-version-label{
+ font-size:10px;color:var(--muted);
+ letter-spacing:1px;text-transform:uppercase;
+ margin:35px 0 17px;
 }
-.versions{display:flex;gap:12px;flex-wrap:wrap}
+.versions{
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:10px;
+}
 .version{
- min-width:145px;border:1px solid var(--line);
- border-radius:13px;padding:17px;background:var(--paper);
- text-align:left;transition:border .2s,background .2s
+ padding:11px 17px;border-radius:30px;
+ background:transparent;border:1px solid var(--line);
+ font-size:11px;transition:all .2s;
 }
-.version:hover,.version.active{border-color:var(--ink);background:#ebe9e1}
-.version strong{font-size:13px;display:block;font-weight:600}
-.version span{font-size:10px;color:var(--muted);display:block;margin-top:5px}
-.version-preview{
- display:none;margin-top:22px;padding:24px;
- border:1px solid var(--line);border-radius:16px;
- background:var(--paper);animation:show .3s ease
+.version:hover,.version.active{
+ background:var(--ink);color:white;border-color:var(--ink);
 }
-.version-preview.open{display:block}
-.version-preview h3{
- font-family:'Playfair Display',serif;font-size:26px;font-weight:500
+.version-info{
+ min-height:55px;margin-top:20px;
+ font-size:11px;line-height:1.8;color:var(--muted);
 }
-.version-preview p{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
-.version-link{display:inline-block;margin-top:17px;font-size:11px;border-bottom:1px solid;padding-bottom:4px}
-.version-link.disabled{opacity:.4;pointer-events:none}
+.demo{
+ display:inline-block;margin-top:10px;
+ font-size:11px;border-bottom:1px solid;
+ padding-bottom:4px;
+}
+.demo.disabled{opacity:.35;pointer-events:none}
+.close-detail{
+ display:block;margin:30px auto 0;
+ border:0;background:none;color:var(--muted);
+ font-size:11px;
+}
 
-/* FOOTER */
-footer{
- border-top:1px solid var(--line);padding:24px 0 32px;
- display:flex;justify-content:space-between;
- font-size:10px;color:var(--muted)
+/* CONTACT */
+.contact{
+ text-align:center;
+ padding:60px 0 75px;
+ border-top:1px solid var(--line);
 }
-@media(max-width:700px){
- .intro{padding:75px 0 50px}
- .thumbnails{justify-content:flex-start;overflow-x:auto;padding:3px 2px 12px}
- .thumb{flex:0 0 75px;height:66px}
- .selected{grid-template-columns:1fr;padding:17px;gap:20px}
- .preview{aspect-ratio:1.55}
- .project-info{padding:5px 3px 12px}
- .project-info p{max-width:none}
- .detail{padding:55px 0 70px}
+.contact h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(31px,5vw,48px);
+ font-weight:500;
+}
+.contact p{font-size:12px;color:var(--muted);margin:12px 0 20px}
+.contact a{
+ display:inline-block;font-size:11px;
+ border-bottom:1px solid;padding-bottom:4px;
+}
+footer{
+ border-top:1px solid var(--line);
+ padding:22px 0 30px;
+ display:flex;justify-content:space-between;
+ font-size:10px;color:var(--muted);
+}
+@media(max-width:600px){
+ header{height:68px}
+ .header-right{gap:13px}
+ .header-right>a{display:none}
+ .intro{padding:70px 0 30px}
+ .gallery{min-height:0;padding:20px 0 65px}
+ .artwork-image{height:260px;border-radius:13px}
+ .project-heading{margin-top:27px}
+ .gallery-controls{gap:19px}
+ .detail.open{padding:50px 0 65px}
+ .contact{padding:50px 0 60px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ *,*::before,*::after{
+  animation:none!important;transition:none!important;
+  scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
@@ -213,75 +298,75 @@ footer{
 
 <header>
  <a class="logo" href="#">matxxd342.</a>
- <div class="header-right">
-  <a href="#work" data-i="work">Proyectos</a>
-  <a href="#contact" data-i="contact">Contacto</a>
+ <nav class="header-right">
+  <a href="#work" data-i="navWork">Proyectos</a>
+  <a href="#contact" data-i="navContact">Contacto</a>
   <div class="language">
    <button class="active" data-lang="es">ES</button>
    <span>/</span>
    <button data-lang="en">EN</button>
   </div>
- </div>
+</nav>
 </header>
 
 <section class="intro">
  <small data-i="kicker">Diseño y desarrollo web</small>
  <h1 data-i="headline">Proyectos digitales<br>con personalidad.</h1>
- <p data-i="intro">Una selección de proyectos conceptuales. Cada uno explora una identidad visual diferente.</p>
+ <p data-i="intro">
+  Una selección de proyectos conceptuales.
+  Cada uno explora una identidad visual diferente.
+ </p>
 </section>
 
-<main id="work" class="work">
- <div class="section-label" data-i="selected">Proyectos seleccionados</div>
+<main id="work">
+<section class="gallery">
+ <div class="gallery-caption" data-i="galleryLabel">Proyectos seleccionados</div>
 
- <div class="thumbnails" id="thumbnails"></div>
-
- <section class="selected" id="selected">
-  <div class="preview">
-   <div class="preview-inner">
-    <span id="previewType">PROYECTO 01</span>
-    <strong id="previewName">Atelier Norte</strong>
+ <div class="artwork">
+  <div class="artwork-image" id="artwork">
+   <img id="projectImage" alt="">
+   <div class="artwork-placeholder">
+    <small id="imageNumber">PROJECT 01</small>
+    <strong id="placeholderName">Atelier Norte</strong>
    </div>
-   <span class="preview-index" id="previewIndex">01 / 05</span>
+   <span class="artwork-number" id="artNumber">01 / 05</span>
   </div>
-  <div class="project-info">
-   <small id="category">Arquitectura e interiorismo</small>
-   <h2 id="name">Atelier Norte</h2>
-   <p id="description">Un estudio conceptual de arquitectura e interiorismo, con una identidad editorial y contemporánea.</p>
-   <div class="project-actions">
-    <button class="primary" id="more" data-i="more">Más información</button>
-    <button class="secondary" id="visit" data-i="visit">Visitar web</button>
-   </div>
-  </div>
- </section>
 
- <div class="project-count" id="count">01 de 05</div>
- <div class="nav-projects">
-  <button id="previous" aria-label="Anterior">←</button>
-  <button id="next" aria-label="Siguiente">→</button>
+  <div class="project-heading" id="projectHeading">
+   <h2 id="projectName">Atelier Norte</h2>
+   <p id="projectCategory">Arquitectura e interiorismo</p>
+  </div>
  </div>
-</main>
+
+ <div class="selector" id="selector"></div>
+
+ <div class="gallery-controls">
+  <button id="previous" data-i="previous">← Anterior</button>
+  <button class="more" id="more" data-i="more">Más información</button>
+  <button id="next" data-i="next">Siguiente →</button>
+ </div>
+</section>
 
 <section class="detail" id="detail">
- <div class="detail-header">
-  <small data-i="detailLabel">DETALLES DEL PROYECTO</small>
-  <button class="close" id="close" data-i="close">Cerrar ×</button>
- </div>
- <h2 id="detailName">Atelier Norte</h2>
- <p class="detail-desc" id="detailDescription"></p>
- <div class="version-title" data-i="versions">Versiones disponibles</div>
- <div class="versions" id="versions"></div>
- <div class="version-preview" id="versionPreview">
-  <h3 id="versionName"></h3>
-  <p id="versionDescription"></p>
-  <a class="version-link disabled" id="versionLink" href="#" target="_blank" rel="noopener" data-i="comingSoon">Enlace pendiente</a>
+ <div class="detail-content">
+  <small data-i="detailLabel">PROYECTO</small>
+  <h2 id="detailName"></h2>
+  <p class="detail-description" id="detailDescription"></p>
+
+  <div class="detail-version-label" data-i="versionLabel">Versiones del proyecto</div>
+  <div class="versions" id="versions"></div>
+  <div class="version-info" id="versionInfo"></div>
+  <a class="demo disabled" id="demo" href="#" target="_blank" rel="noopener" data-i="demoSoon">Enlace próximamente</a>
+
+  <button class="close-detail" id="close" data-i="close">Cerrar información ↑</button>
  </div>
 </section>
+</main>
 
-<section class="detail" id="contact" style="display:block">
- <div class="detail-header"><small data-i="contactLabel">CONTACTO</small></div>
- <h2 data-i="contactTitle">¿Hablamos?</h2>
- <p class="detail-desc" data-i="contactText">¿Tienes una idea o proyecto en mente? Me encantará conocerlo.</p>
- <a class="version-link" href="mailto:tuemail@ejemplo.com" data-i="email">Escríbeme ↗</a>
+<section class="contact" id="contact">
+ <h2 data-i="contactTitle">¿Creamos algo juntos?</h2>
+ <p data-i="contactText">Hablemos sobre tu próximo proyecto.</p>
+ <a href="mailto:tuemail@ejemplo.com" data-i="email">Escríbeme ↗</a>
 </section>
 
 <footer>
@@ -291,163 +376,214 @@ footer{
 </div>
 
 <script>
-const data=[
+const projects=[
 {
  name:"Atelier Norte",
  category:{es:"Arquitectura e interiorismo",en:"Architecture & interiors"},
- desc:{
- es:"Un estudio conceptual de arquitectura e interiorismo. Una identidad editorial basada en materiales naturales, espacios y fotografía arquitectónica.",
- en:"A conceptual architecture and interior design studio. An editorial identity built around natural materials, spaces and architectural photography."
+ description:{
+  es:"Estudio conceptual de arquitectura e interiorismo. Una identidad editorial basada en materiales naturales, espacios y fotografía arquitectónica.",
+  en:"A conceptual architecture and interior design studio. An editorial identity built around natural materials, spaces and architectural photography."
  },
- versions:[{name:"Versión 08",sub:"Título centrado"}]
+ versions:[{name:"V08",label:"Título centrado"}]
 },
 {
  name:"Maison Serein",
  category:{es:"Hotel boutique",en:"Boutique hotel"},
- desc:{
- es:"Una experiencia digital para un hotel boutique mediterráneo, inspirada en los viajes pausados, la arquitectura cálida y el descubrimiento.",
- en:"A digital experience for a Mediterranean boutique hotel, inspired by slow travel, warm architecture and discovery."
+ description:{
+  es:"Una experiencia digital para un hotel boutique mediterráneo, inspirada en los viajes pausados, la arquitectura cálida y el descubrimiento.",
+  en:"A digital experience for a Mediterranean boutique hotel, inspired by slow travel, warm architecture and discovery."
  },
- versions:[{name:"Versión 02",sub:"Primera exploración"},{name:"Versión 07",sub:"Minimal Travel Mood"}]
+ versions:[
+  {name:"V02",label:"Primera exploración"},
+  {name:"V07",label:"Minimal Travel Mood"}
+ ]
 },
 {
  name:"Nexo Fisioterapia",
  category:{es:"Salud y bienestar",en:"Health & wellness"},
- desc:{
- es:"Una propuesta digital para un centro de fisioterapia y rehabilitación. Una identidad cercana, clara y visual.",
- en:"A digital concept for a physiotherapy and rehabilitation centre. A welcoming, clear and visual identity."
+ description:{
+  es:"Una propuesta digital para un centro de fisioterapia y rehabilitación. Una identidad cercana, clara y visual.",
+  en:"A digital concept for a physiotherapy and rehabilitation centre. A welcoming, clear and visual identity."
  },
- versions:[{name:"Versión 02",sub:"Web principal"}]
+ versions:[{name:"V02",label:"Web principal"}]
 },
 {
  name:"Otra Lengua",
  category:{es:"Educación e idiomas",en:"Education & languages"},
- desc:{
- es:"Una escuela de idiomas con una identidad dinámica y cercana, diseñada para hacer del aprendizaje una experiencia atractiva.",
- en:"A language school with a dynamic and welcoming identity, designed to make learning an engaging experience."
+ description:{
+  es:"Una escuela de idiomas con una identidad dinámica y cercana, diseñada para hacer del aprendizaje una experiencia atractiva.",
+  en:"A language school with a dynamic and welcoming identity, designed to make learning an engaging experience."
  },
- versions:[{name:"Multidioma ES / EN",sub:"Versión bilingüe"}]
+ versions:[{name:"ES / EN",label:"Edición multidioma"}]
 },
 {
  name:"La Sobremesa",
  category:{es:"Restauración y gastronomía",en:"Hospitality & food"},
- desc:{
- es:"Una taberna contemporánea donde la identidad gira alrededor de la comida compartida, la conversación y la sobremesa.",
- en:"A contemporary restaurant concept built around shared food, conversation and long evenings around the table."
+ description:{
+  es:"Una taberna contemporánea donde la identidad gira alrededor de la comida compartida, la conversación y la sobremesa.",
+  en:"A contemporary restaurant concept built around shared food, conversation and long evenings around the table."
  },
- versions:[{name:"Versión 03",sub:"Demo original"},{name:"Premium V01",sub:"Edición premium"}]
+ versions:[
+  {name:"V03",label:"Demo original"},
+  {name:"Premium V01",label:"Edición premium"}
+ ]
 }
 ];
 
-const words={
+const translations={
  es:{
- work:"Proyectos",contact:"Contacto",kicker:"Diseño y desarrollo web",
- headline:"Proyectos digitales<br>con personalidad.",
- intro:"Una selección de proyectos conceptuales. Cada uno explora una identidad visual diferente.",
- selected:"Proyectos seleccionados",more:"Más información",visit:"Visitar web",
- detailLabel:"DETALLES DEL PROYECTO",close:"Cerrar ×",
- versions:"Versiones disponibles",comingSoon:"Enlace pendiente",
- contactLabel:"CONTACTO",contactTitle:"¿Hablamos?",
- contactText:"¿Tienes una idea o proyecto en mente? Me encantará conocerlo.",
- email:"Escríbeme ↗",footer:"Diseño y desarrollo web"
+  navWork:"Proyectos",navContact:"Contacto",
+  kicker:"Diseño y desarrollo web",
+  headline:"Proyectos digitales<br>con personalidad.",
+  intro:"Una selección de proyectos conceptuales. Cada uno explora una identidad visual diferente.",
+  galleryLabel:"Proyectos seleccionados",
+  previous:"← Anterior",next:"Siguiente →",
+  more:"Más información",detailLabel:"PROYECTO",
+  versionLabel:"Versiones del proyecto",
+  demoSoon:"Enlace próximamente",close:"Cerrar información ↑",
+  contactTitle:"¿Creamos algo juntos?",
+  contactText:"Hablemos sobre tu próximo proyecto.",
+  email:"Escríbeme ↗",footer:"Diseño y desarrollo web"
  },
  en:{
- work:"Work",contact:"Contact",kicker:"Web design & development",
- headline:"Digital projects<br>with personality.",
- intro:"A selection of conceptual projects. Each explores a different visual identity.",
- selected:"Selected projects",more:"More information",visit:"Visit website",
- detailLabel:"PROJECT DETAILS",close:"Close ×",
- versions:"Available versions",comingSoon:"Link coming soon",
- contactLabel:"CONTACT",contactTitle:"Let's talk.",
- contactText:"Have an idea or project in mind? I'd love to hear about it.",
- email:"Send me an email ↗",footer:"Web design & development"
- }
+  navWork:"Work",navContact:"Contact",
+  kicker:"Web design & development",
+  headline:"Digital projects<br>with personality.",
+  intro:"A selection of conceptual projects. Each explores a different visual identity.",
+  galleryLabel:"Selected projects",
+  previous:"← Previous",next:"Next →",
+  more:"More information",detailLabel:"PROJECT",
+  versionLabel:"Project versions",
+  demoSoon:"Link coming soon",close:"Close information ↑",
+  contactTitle:"Shall we create something?",
+  contactText:"Let's talk about your next project.",
+  email:"Get in touch ↗",footer:"Web design & development"
 };
 
-let current=0,lang="es",versionSelected=-1;
+let current=0;
+let lang="es";
+let touchStart=0;
 
 const $=id=>document.getElementById(id);
-const thumbs=$("thumbnails");
+const selector=$("selector");
 
-function makeThumbs(){
- thumbs.innerHTML="";
- data.forEach((p,i)=>{
-  const b=document.createElement("button");
-  b.className="thumb";
-  b.innerHTML=`<span>0${i+1}</span>`;
-  b.setAttribute("aria-label",p.name);
-  b.addEventListener("click",()=>select(i));
-  thumbs.appendChild(b);
+function buildSelector(){
+ selector.innerHTML="";
+ projects.forEach((p,i)=>{
+  const button=document.createElement("button");
+  button.setAttribute("aria-label",p.name);
+  button.addEventListener("click",()=>selectProject(i));
+  selector.appendChild(button);
  });
 }
 
-function select(i){
- current=(i+data.length)%data.length;
- const p=data[current];
- $("selected").classList.add("changing");
- setTimeout(()=>$("selected").classList.remove("changing"),180);
- $("previewName").textContent=p.name;
- $("previewType").textContent="PROYECTO 0"+(current+1);
- $("previewIndex").textContent="0"+(current+1)+" / 05";
- $("name").textContent=p.name;
- $("category").textContent=p.category[lang];
- $("description").textContent=p.desc[lang];
- $("count").textContent="0"+(current+1)+(lang==="es"?" de 05":" of 05");
- [...thumbs.children].forEach((b,j)=>b.classList.toggle("active",j===current));
+function selectProject(index){
+ current=(index+projects.length)%projects.length;
+ const p=projects[current];
+
+ const heading=$("projectHeading");
+ heading.classList.add("changing");
+
+ $("projectImage").removeAttribute("src");
+ $("artwork").classList.remove("has-photo");
+
+ setTimeout(()=>{
+  $("placeholderName").textContent=p.name;
+  $("imageNumber").textContent="PROJECT 0"+(current+1);
+  $("artNumber").textContent="0"+(current+1)+" / 05";
+  $("projectName").textContent=p.name;
+  $("projectCategory").textContent=p.category[lang];
+
+  heading.classList.remove("changing");
+ },180);
+
+ [...selector.children].forEach((b,i)=>{
+  b.classList.toggle("active",i===current);
+ });
+
  $("detail").classList.remove("open");
 }
 
-function showDetail(){
- const p=data[current];
+function openDetail(){
+ const p=projects[current];
  $("detailName").textContent=p.name;
- $("detailDescription").textContent=p.desc[lang];
+ $("detailDescription").textContent=p.description[lang];
  $("versions").innerHTML="";
- $("versionPreview").classList.remove("open");
- versionSelected=-1;
- p.versions.forEach((v,i)=>{
-  const b=document.createElement("button");
-  b.className="version";
-  b.innerHTML=`<strong>${v.name}</strong><span>${v.sub}</span>`;
-  b.addEventListener("click",()=>{
-   versionSelected=i;
-   [...$("versions").children].forEach((x,j)=>x.classList.toggle("active",i===j));
-   $("versionName").textContent=v.name;
-   $("versionDescription").textContent=lang==="es"
-    ?"Esta versión forma parte del proceso de exploración y diseño de "+p.name+"."
-    :"This version is part of the design exploration process for "+p.name+".";
-   $("versionPreview").classList.add("open");
-   $("versionLink").classList.add("disabled");
-   $("versionLink").href="#";
+ $("versionInfo").textContent="";
+ $("demo").classList.add("disabled");
+ $("demo").href="#";
+
+ p.versions.forEach((version,i)=>{
+  const button=document.createElement("button");
+  button.className="version";
+  button.innerHTML=version.name;
+  button.addEventListener("click",()=>{
+   [...$("versions").children].forEach(b=>b.classList.remove("active"));
+   button.classList.add("active");
+   $("versionInfo").textContent=version.label;
+   $("demo").textContent=lang==="es"?"Demo todavía no conectada":"Demo not connected yet";
   });
-  $("versions").appendChild(b);
+  $("versions").appendChild(button);
  });
+
  $("detail").classList.add("open");
  $("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function translate(l){
- lang=l;
- document.documentElement.lang=l;
+function translate(language){
+ lang=language;
+ document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(el=>{
-  const k=el.dataset.i;
-  el.innerHTML=words[l][k];
+  const key=el.dataset.i;
+  el.innerHTML=translations[lang][key];
  });
- document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
- select(current);
+ document.querySelectorAll("[data-lang]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.lang===lang);
+ });
+ selectProject(current);
 }
 
-$("previous").addEventListener("click",()=>select(current-1));
-$("next").addEventListener("click",()=>select(current+1));
-$("more").addEventListener("click",showDetail);
-$("visit").addEventListener("click",showDetail);
-$("close").addEventListener("click",()=>$("detail").classList.remove("open"));
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>translate(b.dataset.lang)));
-document.addEventListener("keydown",e=>{
- if(e.key==="ArrowRight")select(current+1);
- if(e.key==="ArrowLeft")select(current-1);
+$("previous").addEventListener("click",()=>selectProject(current-1));
+$("next").addEventListener("click",()=>selectProject(current+1));
+$("more").addEventListener("click",openDetail);
+$("close").addEventListener("click",()=>{
+ $("detail").classList.remove("open");
+ $("work").scrollIntoView({behavior:"smooth"});
 });
-makeThumbs();
-select(0);
+
+document.querySelectorAll("[data-lang]").forEach(button=>{
+ button.addEventListener("click",()=>translate(button.dataset.lang));
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="ArrowRight")selectProject(current+1);
+ if(event.key==="ArrowLeft")selectProject(current-1);
+});
+
+$("artwork").addEventListener("touchstart",event=>{
+ touchStart=event.changedTouches[0].screenX;
+},{passive:true});
+
+$("artwork").addEventListener("touchend",event=>{
+ const distance=event.changedTouches[0].screenX-touchStart;
+ if(Math.abs(distance)>45)selectProject(current+(distance<0?1:-1));
+},{passive:true});
+
+/* Subtle pointer movement on desktop */
+if(window.matchMedia("(hover:hover)").matches){
+ $("artwork").addEventListener("mousemove",event=>{
+  const rect=$("artwork").getBoundingClientRect();
+  const x=(event.clientX-rect.left)/rect.width-.5;
+  const y=(event.clientY-rect.top)/rect.height-.5;
+  $("artwork").style.transform=`translate(${x*5}px,${y*5}px)`;
+ });
+ $("artwork").addEventListener("mouseleave",()=>{
+  $("artwork").style.transform="";
+ });
+}
+
+buildSelector();
+selectProject(0);
 </script>
 </body>
 </html>
