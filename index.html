@@ -4,586 +4,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f4f0">
-<title>Portfolio — Selected Work</title>
+<title>Selected Work — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#f5f4f0;
- --ink:#292923;
- --muted:#85847c;
- --line:#deddd5;
- --accent:#987052;
+  --bg:#f3f2ee;
+  --ink:#292923;
+  --muted:#929087;
+  --line:#dedcd4;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
 body{
- background:var(--bg);color:var(--ink);
- font-family:'DM Sans',sans-serif;
- overflow-x:hidden;
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
 }
-button,a{font:inherit;color:inherit}
-button{cursor:pointer}
-a{text-decoration:none}
-
-.page{width:min(1100px,90%);margin:auto}
-
-/* HEADER */
+button{font:inherit;color:inherit}
 header{
- height:75px;display:flex;align-items:center;
- justify-content:space-between;
- border-bottom:1px solid var(--line);
+  width:min(100% - 48px,1100px);
+  height:76px;margin:auto;
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  align-items:center;
 }
-.logo{font-size:15px;font-weight:700;letter-spacing:-.7px}
-.header-right{display:flex;align-items:center;gap:25px}
-.header-right a,.language button{
- font-size:11px;color:var(--muted);
- background:none;border:0;
+.logo{
+  font-size:14px;font-weight:600;
+  letter-spacing:-.7px;text-align:left;
 }
-.header-right a:hover,.language button:hover{color:var(--ink)}
-.language{display:flex;gap:7px;align-items:center}
-.language button.active{color:var(--ink);font-weight:700}
-
-/* INTRO */
+.header-center{text-align:center}
+.header-center button{
+  background:none;border:0;font-size:10px;
+  letter-spacing:2px;cursor:pointer;color:var(--ink);
+}
+.header-right{display:flex;justify-content:flex-end}
+.language{
+  border:1px solid var(--line);border-radius:30px;
+  background:transparent;padding:9px 14px;
+  font-size:10px;cursor:pointer;
+}
+main{
+  width:min(100% - 32px,920px);
+  margin:0 auto;text-align:center;
+  padding:40px 0 70px;
+}
+.eyebrow{
+  font-family:'Oswald',sans-serif;
+  font-size:11px;letter-spacing:3px;
+  color:var(--muted);text-transform:uppercase;
+}
+h1{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(58px,10vw,112px);
+  font-weight:400;
+  line-height:.94;
+  letter-spacing:-1.6px;
+  text-transform:uppercase;
+  margin:23px 0 15px;
+}
+h1 span{display:block}
+h1 span:last-child{
+  font-weight:300;
+  letter-spacing:-1px;
+}
 .intro{
- text-align:center;
- padding:83px 0 35px;
-}
-.intro small{
- font-size:10px;letter-spacing:2px;
- text-transform:uppercase;color:var(--accent);
-}
-.intro h1{
- font-family:'Playfair Display',serif;
- font-size:clamp(39px,6vw,65px);
- font-weight:500;letter-spacing:-2px;
- line-height:1.12;margin-top:16px;
-}
-.intro p{
- max-width:430px;margin:15px auto 0;
- font-size:12px;line-height:1.8;color:var(--muted);
+  font-size:11px;color:var(--muted);
+  margin:0 0 38px;letter-spacing:.2px;
 }
 
-/* GALLERY */
-.gallery{
- min-height:610px;
- display:flex;flex-direction:column;
- align-items:center;
- padding:25px 0 75px;
+/* Imagen principal */
+.stage{
+  position:relative;
+  width:min(100%,760px);
+  height:clamp(260px,43vw,390px);
+  margin:0 auto;
+  overflow:hidden;
+  border-radius:3px;
+  background:var(--visual-bg,#e1ded5);
+  display:grid;place-items:center;
+  isolation:isolate;
 }
-.gallery-caption{
- font-size:10px;letter-spacing:1.5px;
- color:var(--muted);text-transform:uppercase;
- margin-bottom:25px;
+.visual{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  opacity:1;transform:scale(1);
+  transition:opacity .55s var(--ease),transform .75s var(--ease);
 }
-.artwork{
- width:min(760px,100%);
- position:relative;
- display:flex;flex-direction:column;
- align-items:center;
+.visual.out{opacity:0;transform:scale(.985) translateY(6px)}
+.visual-word{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(48px,9vw,100px);
+  font-weight:400;letter-spacing:-1px;
+  line-height:.92;text-transform:uppercase;
+  color:var(--visual-ink,#56534a);
+  padding:20px;
 }
-.artwork-image{
- width:100%;
- height:clamp(260px,43vw,455px);
- position:relative;
- border-radius:17px;
- overflow:hidden;
- background:#e2dfd7;
- box-shadow:0 18px 55px rgba(40,38,30,.09);
- transform:translateY(0);
- animation:float 7s ease-in-out infinite;
- transition:box-shadow .4s,transform .5s;
+.visual-index{
+  position:absolute;right:22px;bottom:20px;
+  font-size:9px;letter-spacing:2px;
+  color:var(--visual-ink);opacity:.65;
 }
-.artwork-image:hover{
- box-shadow:0 25px 65px rgba(40,38,30,.13);
+.project-info{
+  padding-top:24px;
+  display:flex;flex-direction:column;align-items:center;
 }
-@keyframes float{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-8px)}
+.project-name{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(28px,4vw,38px);
+  font-weight:400;letter-spacing:.2px;
+  line-height:1.1;margin:0;
+  text-transform:uppercase;
+  transition:opacity .35s,transform .45s var(--ease);
 }
-.artwork-image:before{
- content:"";
- position:absolute;inset:0;
- background:var(--art-background);
- transition:background .5s;
-}
-.artwork-image:after{
- content:"";
- position:absolute;inset:0;
- background:linear-gradient(140deg,rgba(255,255,255,.17),transparent 55%);
- pointer-events:none;
-}
-.artwork-image img{
- position:absolute;inset:0;
- width:100%;height:100%;
- object-fit:cover;
- z-index:1;
- opacity:0;
- transition:opacity .5s;
-}
-.artwork-image.has-photo img{opacity:1}
-.artwork-placeholder{
- position:absolute;inset:0;
- display:flex;align-items:center;
- justify-content:center;
- flex-direction:column;
- z-index:1;text-align:center;
-}
-.artwork-placeholder small{
- font-size:10px;letter-spacing:3px;
- color:rgba(35,35,30,.5);
-}
-.artwork-placeholder strong{
- font-family:'Playfair Display',serif;
- font-weight:500;
- font-size:clamp(35px,7vw,72px);
- letter-spacing:-2px;
- margin-top:12px;color:rgba(35,35,30,.8);
-}
-.artwork-number{
- position:absolute;bottom:19px;left:22px;
- z-index:2;font-size:10px;
- color:rgba(35,35,30,.55);
-}
-.project-heading{
- text-align:center;margin-top:33px;
- transition:opacity .3s,transform .3s;
-}
-.project-heading h2{
- font-family:'Playfair Display',serif;
- font-size:clamp(28px,4vw,40px);
- font-weight:500;letter-spacing:-.7px;
-}
-.project-heading p{
- color:var(--muted);font-size:11px;margin-top:7px;
-}
-.project-heading.changing{opacity:0;transform:translateY(8px)}
-
-/* SELECTOR */
-.selector{
- display:flex;align-items:center;
- justify-content:center;gap:17px;
- margin-top:27px;
-}
-.selector button{
- width:9px;height:9px;border:0;
- border-radius:50%;background:#c9c7bd;
- transition:width .3s,background .3s,transform .3s;
-}
-.selector button:hover{transform:scale(1.3)}
-.selector button.active{
- width:27px;border-radius:20px;background:var(--ink);
-}
-.gallery-controls{
- display:flex;align-items:center;justify-content:center;
- gap:28px;margin-top:22px;
-}
-.gallery-controls button{
- border:0;background:none;color:var(--muted);
- font-size:11px;transition:color .2s;
-}
-.gallery-controls button:hover{color:var(--ink)}
-.gallery-controls .more{
- color:var(--ink);border-bottom:1px solid var(--ink);
- padding-bottom:4px;
+.project-name.out{opacity:0;transform:translateY(7px)}
+.category{
+  margin-top:8px;color:var(--muted);
+  font-family:'Oswald',sans-serif;
+  font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;
 }
 
-/* DETAIL */
-.detail{
- max-height:0;opacity:0;overflow:hidden;
- transition:max-height .7s ease,opacity .45s ease,padding .45s ease;
- border-top:1px solid transparent;
+/* Selector centrado */
+.selector-area{
+  position:relative;
+  width:min(100%,570px);
+  height:132px;
+  margin:28px auto 0;
 }
-.detail.open{
- max-height:1100px;opacity:1;
- padding:65px 0 85px;
- border-top-color:var(--line);
+.selector-curve{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;overflow:visible;
 }
-.detail-content{
- width:min(700px,100%);margin:auto;text-align:center;
+.selector-curve path{
+  fill:none;stroke:#d9d6ce;
+  stroke-width:1;stroke-dasharray:2 6;
 }
-.detail small{
- font-size:10px;letter-spacing:1.5px;
- color:var(--accent);text-transform:uppercase;
+.selector{position:absolute;inset:0}
+.project-button{
+  position:absolute;width:58px;height:58px;
+  border-radius:50%;border:1px solid #d6d3ca;
+  background:#e9e7e0;color:#77756e;
+  display:grid;place-items:center;
+  font-size:10px;font-weight:500;
+  cursor:pointer;transform:translate(-50%,-50%);
+  transition:left .7s var(--ease),top .7s var(--ease),
+    width .5s var(--ease),height .5s var(--ease),
+    background .4s,color .4s,border-color .4s,
+    box-shadow .4s;
 }
-.detail h2{
- font-family:'Playfair Display',serif;
- font-size:clamp(35px,5vw,53px);
- font-weight:500;margin-top:15px;
+.project-button:hover{background:#fff;box-shadow:0 7px 20px #0000000d}
+.project-button.active{
+  width:76px;height:76px;
+  background:var(--ink);color:#fff;
+  border-color:var(--ink);
+  box-shadow:0 9px 24px #00000018;z-index:2;
 }
-.detail-description{
- max-width:570px;margin:16px auto 30px;
- font-size:13px;line-height:1.9;color:var(--muted);
+.project-button.active::after{
+  content:"";position:absolute;inset:-6px;
+  border:1px solid var(--ink);opacity:.22;border-radius:50%;
 }
-.detail-version-label{
- font-size:10px;color:var(--muted);
- letter-spacing:1px;text-transform:uppercase;
- margin:35px 0 17px;
+.selector-caption{
+  position:absolute;bottom:0;left:0;width:100%;
+  color:var(--muted);font-size:9px;letter-spacing:2px;
 }
-.versions{
- display:flex;justify-content:center;
- flex-wrap:wrap;gap:10px;
+.info-button{
+  margin-top:16px;background:var(--ink);color:white;
+  border:0;border-radius:40px;padding:14px 25px;
+  font-size:10px;letter-spacing:.5px;cursor:pointer;
+  transition:transform .3s,background .3s;
 }
+.info-button:hover{transform:translateY(-3px);background:#494840}
+
+/* Modales */
+dialog{
+  width:min(610px,calc(100% - 25px));
+  max-height:85vh;padding:0;border:0;
+  border-radius:18px;background:var(--bg);
+  color:var(--ink);overflow:auto;
+  box-shadow:0 25px 100px #0003;
+}
+dialog::backdrop{background:#1d1c19a6;backdrop-filter:blur(9px)}
+.modal-inner{padding:34px;text-align:left}
+.modal-top{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:32px;
+}
+.modal-label{
+  font-family:'Oswald',sans-serif;
+  font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+}
+.close{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:transparent;
+  font-size:21px;cursor:pointer;
+}
+.close:hover{background:var(--ink);color:white}
+.modal-title{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(38px,7vw,55px);
+  font-weight:400;letter-spacing:-.5px;
+  line-height:1;margin:0 0 17px;
+  text-transform:uppercase;
+}
+.description{font-size:13px;line-height:1.8;color:#77756e;max-width:470px}
+.modal-section{margin-top:29px;padding-top:22px;border-top:1px solid var(--line)}
+.modal-section h3{
+  font-family:'Oswald',sans-serif;
+  font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;margin:0 0 14px;font-weight:400;
+}
+.versions{display:flex;flex-wrap:wrap;gap:9px}
 .version{
- padding:11px 17px;border-radius:30px;
- background:transparent;border:1px solid var(--line);
- font-size:11px;transition:all .2s;
+  border:1px solid var(--line);border-radius:30px;
+  padding:10px 15px;font-size:11px;color:#77756e;
 }
-.version:hover,.version.active{
- background:var(--ink);color:white;border-color:var(--ink);
+.placeholder{
+  min-height:110px;border-radius:10px;background:#e8e6df;
+  display:grid;place-items:center;text-align:center;
+  padding:15px;color:#929087;font-size:11px;
 }
-.version-info{
- min-height:55px;margin-top:20px;
- font-size:11px;line-height:1.8;color:var(--muted);
+.contact-copy{font-size:13px;color:#77756e;line-height:1.8}
+.email{
+  display:inline-block;margin-top:18px;background:var(--ink);
+  color:white;text-decoration:none;padding:14px 23px;
+  border-radius:40px;font-size:11px;
 }
-.demo{
- display:inline-block;margin-top:10px;
- font-size:11px;border-bottom:1px solid;
- padding-bottom:4px;
-}
-.demo.disabled{opacity:.35;pointer-events:none}
-.close-detail{
- display:block;margin:30px auto 0;
- border:0;background:none;color:var(--muted);
- font-size:11px;
-}
+.note{font-size:10px;color:#aaa89f;margin-top:20px}
+footer{text-align:center;padding:22px;color:#aaa89f;font-size:9px;letter-spacing:1px}
 
-/* CONTACT */
-.contact{
- text-align:center;
- padding:60px 0 75px;
- border-top:1px solid var(--line);
-}
-.contact h2{
- font-family:'Playfair Display',serif;
- font-size:clamp(31px,5vw,48px);
- font-weight:500;
-}
-.contact p{font-size:12px;color:var(--muted);margin:12px 0 20px}
-.contact a{
- display:inline-block;font-size:11px;
- border-bottom:1px solid;padding-bottom:4px;
-}
-footer{
- border-top:1px solid var(--line);
- padding:22px 0 30px;
- display:flex;justify-content:space-between;
- font-size:10px;color:var(--muted);
-}
 @media(max-width:600px){
- header{height:68px}
- .header-right{gap:13px}
- .header-right>a{display:none}
- .intro{padding:70px 0 30px}
- .gallery{min-height:0;padding:20px 0 65px}
- .artwork-image{height:260px;border-radius:13px}
- .project-heading{margin-top:27px}
- .gallery-controls{gap:19px}
- .detail.open{padding:50px 0 65px}
- .contact{padding:50px 0 60px}
+  header{width:calc(100% - 38px);height:68px}
+  main{padding-top:34px}
+  h1{font-size:clamp(55px,14vw,82px)}
+  .intro{margin-bottom:26px}
+  .stage{height:250px}
+  .selector-area{height:112px;width:min(100%,390px);margin-top:25px}
+  .project-button{width:49px;height:49px;font-size:9px}
+  .project-button.active{width:65px;height:65px}
+  .project-info{padding-top:20px}
+  .info-button{margin-top:14px}
+  .modal-inner{padding:25px}
+}
+@media(max-width:370px){
+  .selector-area{height:102px}
+  .project-button{width:44px;height:44px}
+  .project-button.active{width:59px;height:59px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation:none!important;transition:none!important;
-  scroll-behavior:auto!important;
- }
+  *,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 
 <body>
-<div class="page">
-
 <header>
- <a class="logo" href="#">matxxd342.</a>
- <nav class="header-right">
-  <a href="#work" data-i="navWork">Proyectos</a>
-  <a href="#contact" data-i="navContact">Contacto</a>
-  <div class="language">
-   <button class="active" data-lang="es">ES</button>
-   <span>/</span>
-   <button data-lang="en">EN</button>
-  </div>
-</nav>
+  <div class="logo">matxxd342.</div>
+  <div class="header-center"><button id="contactButton">CONTACTO</button></div>
+  <div class="header-right"><button class="language" id="language">EN</button></div>
 </header>
 
-<section class="intro">
- <small data-i="kicker">Diseño y desarrollo web</small>
- <h1 data-i="headline">Proyectos digitales<br>con personalidad.</h1>
- <p data-i="intro">
-  Una selección de proyectos conceptuales.
-  Cada uno explora una identidad visual diferente.
- </p>
-</section>
+<main>
+  <div class="eyebrow" data-t="eyebrow">Portfolio seleccionado</div>
+  <h1><span data-t="heading1">DISEÑO</span><span data-t="heading2">CON INTENCIÓN.</span></h1>
+  <p class="intro" data-t="intro">Una selección de proyectos digitales y experiencias web.</p>
 
-<main id="work">
-<section class="gallery">
- <div class="gallery-caption" data-i="galleryLabel">Proyectos seleccionados</div>
+  <section class="stage">
+    <div class="visual" id="visual">
+      <div class="visual-word" id="visualWord">ATELIER NORTE</div>
+      <div class="visual-index" id="visualIndex">01 / 05</div>
+    </div>
+  </section>
 
- <div class="artwork">
-  <div class="artwork-image" id="artwork">
-   <img id="projectImage" alt="">
-   <div class="artwork-placeholder">
-    <small id="imageNumber">PROJECT 01</small>
-    <strong id="placeholderName">Atelier Norte</strong>
-   </div>
-   <span class="artwork-number" id="artNumber">01 / 05</span>
+  <div class="project-info">
+    <h2 class="project-name" id="projectName"></h2>
+    <div class="category" id="category"></div>
   </div>
 
-  <div class="project-heading" id="projectHeading">
-   <h2 id="projectName">Atelier Norte</h2>
-   <p id="projectCategory">Arquitectura e interiorismo</p>
-  </div>
- </div>
+  <section class="selector-area" id="selectorArea" aria-label="Selector de proyectos">
+    <svg class="selector-curve" id="curveSvg" viewBox="0 0 570 132" preserveAspectRatio="none">
+      <path id="curvePath"></path>
+    </svg>
+    <div class="selector" id="selector">
+      <button class="project-button active" data-i="0" aria-label="Atelier Norte">AN</button>
+      <button class="project-button" data-i="1" aria-label="Maison Serein">MS</button>
+      <button class="project-button" data-i="2" aria-label="Nexo Fisioterapia">NF</button>
+      <button class="project-button" data-i="3" aria-label="Otra Lengua">OL</button>
+      <button class="project-button" data-i="4" aria-label="La Sobremesa">LS</button>
+    </div>
+    <div class="selector-caption" data-t="selectorCaption">EXPLORA LOS PROYECTOS</div>
+  </section>
 
- <div class="selector" id="selector"></div>
-
- <div class="gallery-controls">
-  <button id="previous" data-i="previous">← Anterior</button>
-  <button class="more" id="more" data-i="more">Más información</button>
-  <button id="next" data-i="next">Siguiente →</button>
- </div>
-</section>
-
-<section class="detail" id="detail">
- <div class="detail-content">
-  <small data-i="detailLabel">PROYECTO</small>
-  <h2 id="detailName"></h2>
-  <p class="detail-description" id="detailDescription"></p>
-
-  <div class="detail-version-label" data-i="versionLabel">Versiones del proyecto</div>
-  <div class="versions" id="versions"></div>
-  <div class="version-info" id="versionInfo"></div>
-  <a class="demo disabled" id="demo" href="#" target="_blank" rel="noopener" data-i="demoSoon">Enlace próximamente</a>
-
-  <button class="close-detail" id="close" data-i="close">Cerrar información ↑</button>
- </div>
-</section>
+  <button class="info-button" id="infoButton" data-t="info">MÁS INFORMACIÓN</button>
 </main>
 
-<section class="contact" id="contact">
- <h2 data-i="contactTitle">¿Creamos algo juntos?</h2>
- <p data-i="contactText">Hablemos sobre tu próximo proyecto.</p>
- <a href="mailto:tuemail@ejemplo.com" data-i="email">Escríbeme ↗</a>
-</section>
+<footer>© 2026 — SELECTED DIGITAL PROJECTS</footer>
 
-<footer>
- <span>© 2026 · matxxd342</span>
- <span data-i="footer">Diseño y desarrollo web</span>
-</footer>
-</div>
+<dialog id="projectModal">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <div class="modal-label" data-t="about">Sobre el proyecto</div>
+      <button class="close" data-close="projectModal" aria-label="Cerrar">×</button>
+    </div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="description" id="modalDescription"></p>
+    <div class="modal-section">
+      <h3 data-t="versions">Versiones</h3>
+      <div class="versions" id="versions"></div>
+    </div>
+    <div class="modal-section">
+      <h3 data-t="gallery">Galería</h3>
+      <div class="placeholder" data-t="galleryPlaceholder">Capturas del proyecto próximamente</div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="contactModal">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <div class="modal-label" data-t="contactLabel">Contacto</div>
+      <button class="close" data-close="contactModal" aria-label="Cerrar">×</button>
+    </div>
+    <h2 class="modal-title" data-t="contactTitle">¿HABLAMOS?</h2>
+    <p class="contact-copy" data-t="contactText">¿Tienes un proyecto en mente o quieres colaborar? Estoy abierto a nuevas ideas y propuestas.</p>
+    <a class="email" href="mailto:tuemail@ejemplo.com" data-t="contactAction">ESCRÍBEME ↗</a>
+    <p class="note" data-t="contactNote">Sustituye el correo de ejemplo por tu dirección real.</p>
+  </div>
+</dialog>
 
 <script>
 const projects=[
-{
- name:"Atelier Norte",
- category:{es:"Arquitectura e interiorismo",en:"Architecture & interiors"},
- description:{
-  es:"Estudio conceptual de arquitectura e interiorismo. Una identidad editorial basada en materiales naturales, espacios y fotografía arquitectónica.",
-  en:"A conceptual architecture and interior design studio. An editorial identity built around natural materials, spaces and architectural photography."
- },
- versions:[{name:"V08",label:"Título centrado"}]
-},
-{
- name:"Maison Serein",
- category:{es:"Hotel boutique",en:"Boutique hotel"},
- description:{
-  es:"Una experiencia digital para un hotel boutique mediterráneo, inspirada en los viajes pausados, la arquitectura cálida y el descubrimiento.",
-  en:"A digital experience for a Mediterranean boutique hotel, inspired by slow travel, warm architecture and discovery."
- },
- versions:[
-  {name:"V02",label:"Primera exploración"},
-  {name:"V07",label:"Minimal Travel Mood"}
- ]
-},
-{
- name:"Nexo Fisioterapia",
- category:{es:"Salud y bienestar",en:"Health & wellness"},
- description:{
-  es:"Una propuesta digital para un centro de fisioterapia y rehabilitación. Una identidad cercana, clara y visual.",
-  en:"A digital concept for a physiotherapy and rehabilitation centre. A welcoming, clear and visual identity."
- },
- versions:[{name:"V02",label:"Web principal"}]
-},
-{
- name:"Otra Lengua",
- category:{es:"Educación e idiomas",en:"Education & languages"},
- description:{
-  es:"Una escuela de idiomas con una identidad dinámica y cercana, diseñada para hacer del aprendizaje una experiencia atractiva.",
-  en:"A language school with a dynamic and welcoming identity, designed to make learning an engaging experience."
- },
- versions:[{name:"ES / EN",label:"Edición multidioma"}]
-},
-{
- name:"La Sobremesa",
- category:{es:"Restauración y gastronomía",en:"Hospitality & food"},
- description:{
-  es:"Una taberna contemporánea donde la identidad gira alrededor de la comida compartida, la conversación y la sobremesa.",
-  en:"A contemporary restaurant concept built around shared food, conversation and long evenings around the table."
- },
- versions:[
-  {name:"V03",label:"Demo original"},
-  {name:"Premium V01",label:"Edición premium"}
- ]
-}
+{name:"Atelier Norte",category:"Arquitectura e interiorismo",categoryEN:"Architecture & interiors",word:"ATELIER NORTE",bg:"#dedbd1",ink:"#56534a",description:"Un estudio conceptual de arquitectura e interiorismo. Una identidad visual sobria, espacios limpios y una experiencia digital que pone el foco en el trabajo y los materiales.",descriptionEN:"A conceptual architecture and interior design studio. A restrained visual identity, clean spaces and a digital experience focused on craftsmanship and materials.",versions:["V08"]},
+{name:"Maison Serein",category:"Hotel boutique",categoryEN:"Boutique hotel",word:"MAISON SEREIN",bg:"#d9d2c4",ink:"#62594b",description:"Un hotel boutique mediterráneo imaginario. Una experiencia cálida y pausada, inspirada en la luz, la arquitectura y la hospitalidad mediterráneas.",descriptionEN:"A conceptual Mediterranean boutique hotel. A warm, unhurried experience inspired by light, architecture and Mediterranean hospitality.",versions:["V02","V07 — Minimal Travel Mood"]},
+{name:"Nexo Fisioterapia",category:"Salud y bienestar",categoryEN:"Health & wellness",word:"NEXO",bg:"#d7ded9",ink:"#4e6258",description:"Una propuesta digital para un centro de fisioterapia. Claridad, confianza y una navegación sencilla para acercar los servicios a sus pacientes.",descriptionEN:"A digital concept for a physiotherapy centre. Clarity, trust and simple navigation to make services accessible to patients.",versions:["V02"]},
+{name:"Otra Lengua",category:"Educación e idiomas",categoryEN:"Education & languages",word:"OTRA LENGUA",bg:"#e5d7cf",ink:"#72594e",description:"Una escuela de idiomas conceptual con una identidad cercana y una experiencia bilingüe en español e inglés.",descriptionEN:"A conceptual language school with a welcoming identity and a bilingual Spanish and English experience.",versions:["Edición ES / EN"]},
+{name:"La Sobremesa",category:"Restaurante",categoryEN:"Restaurant",word:"LA SOBREMESA",bg:"#d9d1c5",ink:"#655345",description:"Una taberna contemporánea que celebra la gastronomía y el placer de quedarse un rato más en la mesa.",descriptionEN:"A contemporary tavern celebrating food and the pleasure of staying a little longer around the table.",versions:["V03","Premium V01"]}
 ];
 
 const translations={
- es:{
-  navWork:"Proyectos",navContact:"Contacto",
-  kicker:"Diseño y desarrollo web",
-  headline:"Proyectos digitales<br>con personalidad.",
-  intro:"Una selección de proyectos conceptuales. Cada uno explora una identidad visual diferente.",
-  galleryLabel:"Proyectos seleccionados",
-  previous:"← Anterior",next:"Siguiente →",
-  more:"Más información",detailLabel:"PROYECTO",
-  versionLabel:"Versiones del proyecto",
-  demoSoon:"Enlace próximamente",close:"Cerrar información ↑",
-  contactTitle:"¿Creamos algo juntos?",
-  contactText:"Hablemos sobre tu próximo proyecto.",
-  email:"Escríbeme ↗",footer:"Diseño y desarrollo web"
- },
- en:{
-  navWork:"Work",navContact:"Contact",
-  kicker:"Web design & development",
-  headline:"Digital projects<br>with personality.",
-  intro:"A selection of conceptual projects. Each explores a different visual identity.",
-  galleryLabel:"Selected projects",
-  previous:"← Previous",next:"Next →",
-  more:"More information",detailLabel:"PROJECT",
-  versionLabel:"Project versions",
-  demoSoon:"Link coming soon",close:"Close information ↑",
-  contactTitle:"Shall we create something?",
-  contactText:"Let's talk about your next project.",
-  email:"Get in touch ↗",footer:"Web design & development"
+es:{eyebrow:"Portfolio seleccionado",heading1:"DISEÑO",heading2:"CON INTENCIÓN.",intro:"Una selección de proyectos digitales y experiencias web.",selectorCaption:"EXPLORA LOS PROYECTOS",info:"MÁS INFORMACIÓN",about:"Sobre el proyecto",versions:"Versiones",gallery:"Galería",galleryPlaceholder:"Capturas del proyecto próximamente",contact:"CONTACTO",contactLabel:"Contacto",contactTitle:"¿HABLAMOS?",contactText:"¿Tienes un proyecto en mente o quieres colaborar? Estoy abierto a nuevas ideas y propuestas.",contactAction:"ESCRÍBEME ↗",contactNote:"Sustituye el correo de ejemplo por tu dirección real."},
+en:{eyebrow:"Selected portfolio",heading1:"DESIGN",heading2:"WITH INTENTION.",intro:"A selection of digital projects and web experiences.",selectorCaption:"EXPLORE THE PROJECTS",info:"MORE INFORMATION",about:"About the project",versions:"Versions",gallery:"Gallery",galleryPlaceholder:"Project screenshots coming soon",contact:"CONTACT",contactLabel:"Contact",contactTitle:"LET'S TALK?",contactText:"Have a project in mind or interested in collaborating? I'm open to new ideas and proposals.",contactAction:"GET IN TOUCH ↗",contactNote:"Replace the example email with your real address."}
 };
 
-let current=0;
-let lang="es";
-let touchStart=0;
+let current=0,language="es",busy=false;
+const area=document.getElementById("selectorArea");
+const buttons=[...document.querySelectorAll(".project-button")];
+const visual=document.getElementById("visual");
+const projectName=document.getElementById("projectName");
 
-const $=id=>document.getElementById(id);
-const selector=$("selector");
-
-function buildSelector(){
- selector.innerHTML="";
- projects.forEach((p,i)=>{
-  const button=document.createElement("button");
-  button.setAttribute("aria-label",p.name);
-  button.addEventListener("click",()=>selectProject(i));
-  selector.appendChild(button);
+function layoutSelector(){
+ const w=area.clientWidth,h=area.clientHeight,cx=w/2;
+ const spacing=Math.min((w-90)/4,120);
+ const rise=Math.min(24,h*.23);
+ const pts=buttons.map((_,i)=>({x:cx+(i-2)*spacing,y:h*.48-rise*(1-Math.pow((i-2)/2,2))}));
+ buttons.forEach((b,i)=>{
+   b.style.left=pts[i].x+"px";
+   b.style.top=(pts[i].y-(i===current?9:0))+"px";
  });
+ const d=`M ${pts[0].x} ${pts[0].y} Q ${pts[1].x} ${pts[1].y-7} ${pts[2].x} ${pts[2].y} Q ${pts[3].x} ${pts[3].y-7} ${pts[4].x} ${pts[4].y}`;
+ document.getElementById("curvePath").setAttribute("d",d);
+ document.getElementById("curveSvg").setAttribute("viewBox",`0 0 ${w} ${h}`);
 }
 
-function selectProject(index){
- current=(index+projects.length)%projects.length;
+function render(){
  const p=projects[current];
+ document.querySelector(".stage").style.setProperty("--visual-bg",p.bg);
+ visual.style.setProperty("--visual-ink",p.ink);
+ document.getElementById("visualWord").textContent=p.word;
+ document.getElementById("visualIndex").textContent=String(current+1).padStart(2,"0")+" / 05";
+ projectName.textContent=p.name;
+ document.getElementById("category").textContent=language==="es"?p.category:p.categoryEN;
+ buttons.forEach((b,i)=>{
+   b.classList.toggle("active",i===current);
+   b.setAttribute("aria-pressed",i===current?"true":"false");
+ });
+ layoutSelector();
+}
 
- const heading=$("projectHeading");
- heading.classList.add("changing");
-
- $("projectImage").removeAttribute("src");
- $("artwork").classList.remove("has-photo");
-
+function selectProject(i){
+ if(i===current||busy)return;
+ busy=true;visual.classList.add("out");projectName.classList.add("out");
  setTimeout(()=>{
-  $("placeholderName").textContent=p.name;
-  $("imageNumber").textContent="PROJECT 0"+(current+1);
-  $("artNumber").textContent="0"+(current+1)+" / 05";
-  $("projectName").textContent=p.name;
-  $("projectCategory").textContent=p.category[lang];
-
-  heading.classList.remove("changing");
- },180);
-
- [...selector.children].forEach((b,i)=>{
-  b.classList.toggle("active",i===current);
- });
-
- $("detail").classList.remove("open");
+   current=i;render();
+   requestAnimationFrame(()=>{
+     visual.classList.remove("out");
+     projectName.classList.remove("out");
+   });
+   setTimeout(()=>busy=false,500);
+ },220);
 }
+buttons.forEach(b=>b.addEventListener("click",()=>selectProject(Number(b.dataset.i))));
 
-function openDetail(){
+function openProject(){
  const p=projects[current];
- $("detailName").textContent=p.name;
- $("detailDescription").textContent=p.description[lang];
- $("versions").innerHTML="";
- $("versionInfo").textContent="";
- $("demo").classList.add("disabled");
- $("demo").href="#";
-
- p.versions.forEach((version,i)=>{
-  const button=document.createElement("button");
-  button.className="version";
-  button.innerHTML=version.name;
-  button.addEventListener("click",()=>{
-   [...$("versions").children].forEach(b=>b.classList.remove("active"));
-   button.classList.add("active");
-   $("versionInfo").textContent=version.label;
-   $("demo").textContent=lang==="es"?"Demo todavía no conectada":"Demo not connected yet";
-  });
-  $("versions").appendChild(button);
+ document.getElementById("modalTitle").textContent=p.name;
+ document.getElementById("modalDescription").textContent=language==="es"?p.description:p.descriptionEN;
+ const list=document.getElementById("versions");list.replaceChildren();
+ p.versions.forEach(v=>{
+   const s=document.createElement("span");s.className="version";s.textContent=v;list.appendChild(s);
  });
-
- $("detail").classList.add("open");
- $("detail").scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("projectModal").showModal();
 }
+document.getElementById("infoButton").addEventListener("click",openProject);
+document.getElementById("contactButton").addEventListener("click",()=>document.getElementById("contactModal").showModal());
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.close).close()));
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
 
-function translate(language){
- lang=language;
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-i]").forEach(el=>{
-  const key=el.dataset.i;
-  el.innerHTML=translations[lang][key];
- });
- document.querySelectorAll("[data-lang]").forEach(b=>{
-  b.classList.toggle("active",b.dataset.lang===lang);
- });
- selectProject(current);
-}
-
-$("previous").addEventListener("click",()=>selectProject(current-1));
-$("next").addEventListener("click",()=>selectProject(current+1));
-$("more").addEventListener("click",openDetail);
-$("close").addEventListener("click",()=>{
- $("detail").classList.remove("open");
- $("work").scrollIntoView({behavior:"smooth"});
+document.getElementById("language").addEventListener("click",()=>{
+ language=language==="es"?"en":"es";document.documentElement.lang=language;
+ document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=translations[language][el.dataset.t]});
+ document.getElementById("contactButton").textContent=translations[language].contact;
+ document.getElementById("language").textContent=language==="es"?"EN":"ES";
+ document.getElementById("infoButton").textContent=translations[language].info;
+ render();
+ if(document.getElementById("projectModal").open){
+   document.getElementById("modalDescription").textContent=language==="es"?projects[current].description:projects[current].descriptionEN;
+ }
 });
 
-document.querySelectorAll("[data-lang]").forEach(button=>{
- button.addEventListener("click",()=>translate(button.dataset.lang));
+document.addEventListener("keydown",e=>{
+ if(document.querySelector("dialog[open]"))return;
+ if(e.key==="ArrowRight")selectProject((current+1)%5);
+ if(e.key==="ArrowLeft")selectProject((current+4)%5);
 });
-
-document.addEventListener("keydown",event=>{
- if(event.key==="ArrowRight")selectProject(current+1);
- if(event.key==="ArrowLeft")selectProject(current-1);
-});
-
-$("artwork").addEventListener("touchstart",event=>{
- touchStart=event.changedTouches[0].screenX;
+let startX=0;
+document.querySelector(".stage").addEventListener("touchstart",e=>startX=e.changedTouches[0].screenX,{passive:true});
+document.querySelector(".stage").addEventListener("touchend",e=>{
+ const dx=e.changedTouches[0].screenX-startX;
+ if(Math.abs(dx)>55)selectProject((current+(dx<0?1:-1)+5)%5);
 },{passive:true});
 
-$("artwork").addEventListener("touchend",event=>{
- const distance=event.changedTouches[0].screenX-touchStart;
- if(Math.abs(distance)>45)selectProject(current+(distance<0?1:-1));
-},{passive:true});
-
-/* Subtle pointer movement on desktop */
-if(window.matchMedia("(hover:hover)").matches){
- $("artwork").addEventListener("mousemove",event=>{
-  const rect=$("artwork").getBoundingClientRect();
-  const x=(event.clientX-rect.left)/rect.width-.5;
-  const y=(event.clientY-rect.top)/rect.height-.5;
-  $("artwork").style.transform=`translate(${x*5}px,${y*5}px)`;
- });
- $("artwork").addEventListener("mouseleave",()=>{
-  $("artwork").style.transform="";
- });
-}
-
-buildSelector();
-selectProject(0);
+let timer;
+window.addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(layoutSelector,100)});
+render();
 </script>
 </body>
 </html>
