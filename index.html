@@ -3,84 +3,470 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio — Selected Projects</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f7f5">
+<title>Portfolio — Selected Work</title>
+<meta name="description" content="Portfolio de diseño y desarrollo web. Proyectos digitales conceptuales.">
 
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#f8f8f6;color:#242421;font-family:'DM Sans',sans-serif}
-a{color:inherit;text-decoration:none}
-.wrap{width:88%;max-width:1300px;margin:auto}
-header{height:85px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e7e2}
-.logo{font-size:19px;font-weight:600;letter-spacing:-1px}
-header a:last-child{font-size:13px;color:#777}
-.intro{padding:90px 0 65px}
-.intro p{font-size:13px;color:#888;margin-bottom:17px}
-h1{font-size:clamp(35px,5vw,62px);font-weight:400;letter-spacing:-3px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:55px 25px;padding-bottom:100px}
-.art img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover;background:#e9e7e1;transition:opacity .3s}
-.art:hover img{opacity:.86}
-.art h2{font-size:17px;font-weight:500;margin-top:16px}
-.art p{font-size:12px;color:#92928c;margin-top:4px}
-footer{border-top:1px solid #e8e7e2;padding:25px 0;display:flex;justify-content:space-between;font-size:12px;color:#888}
-@media(max-width:650px){
- .wrap{width:90%}
- header{height:70px}
- .intro{padding:65px 0 45px}
- .gallery{grid-template-columns:1fr;gap:38px;padding-bottom:65px}
- h1{letter-spacing:-2px}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f7f7f5;
+  --text: #22231f;
+  --muted: #898982;
+  --line: #e5e5df;
+  --accent: #a17b5b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; }
+
+.page {
+  width: min(100% - 48px, 850px);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.5px;
+}
+
+.header-right {
+  display: flex;
+  gap: 25px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.header-right a:hover { color: var(--text); }
+
+/* INTRO */
+
+.intro {
+  padding: 105px 0 95px;
+}
+
+.overline {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.intro h1 {
+  font-size: clamp(42px, 7vw, 68px);
+  font-weight: 450;
+  letter-spacing: -3.8px;
+  line-height: 1.08;
+}
+
+.intro p {
+  margin-top: 23px;
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* PROJECTS */
+
+.work-heading {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-list {
+  position: relative;
+}
+
+.project {
+  position: relative;
+  min-height: 91px;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: padding .35s ease;
+}
+
+.project:hover,
+.project.active {
+  padding-left: 9px;
+}
+
+.number {
+  font-size: 11px;
+  color: #aaa99f;
+}
+
+.project-name {
+  font-size: clamp(19px, 3vw, 25px);
+  font-weight: 450;
+  letter-spacing: -.8px;
+  transition: color .3s ease;
+}
+
+.project:hover .project-name,
+.project.active .project-name {
+  color: var(--accent);
+}
+
+.project-type {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.project-arrow {
+  font-size: 17px;
+  color: #aaa99f;
+  transition: transform .3s ease, color .3s ease;
+}
+
+.project:hover .project-arrow,
+.project.active .project-arrow {
+  color: var(--accent);
+  transform: translate(3px,-3px);
+}
+
+/* IMAGE PREVIEW */
+
+.preview-area {
+  position: relative;
+  height: 360px;
+  margin: 48px 0 100px;
+  background: #e9e8e3;
+  overflow: hidden;
+}
+
+.preview-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity .55s ease, transform .8s ease;
+}
+
+.preview-image.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.preview-label {
+  position: absolute;
+  bottom: 18px;
+  left: 20px;
+  color: white;
+  font-size: 12px;
+  text-shadow: 0 1px 8px #0008;
+}
+
+/* ABOUT */
+
+.about {
+  padding: 0 0 100px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 55px;
+}
+
+.about h2 {
+  font-size: 28px;
+  font-weight: 450;
+  letter-spacing: -1px;
+}
+
+.about p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* CONTACT */
+
+.contact {
+  border-top: 1px solid var(--line);
+  padding: 65px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.contact h2 {
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 450;
+  letter-spacing: -2px;
+}
+
+.contact p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.contact-link {
+  font-size: 12px;
+  border-bottom: 1px solid var(--text);
+  padding-bottom: 5px;
+}
+
+footer {
+  padding: 22px 0 35px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .page { width: calc(100% - 36px); }
+
+  header { height: 72px; }
+
+  .header-right { gap: 15px; }
+
+  .intro { padding: 75px 0 70px; }
+
+  .intro h1 { letter-spacing: -2.5px; }
+
+  .project {
+    min-height: 82px;
+    grid-template-columns: 30px 1fr auto;
+  }
+
+  .project-type { display: none; }
+
+  .preview-area {
+    height: 245px;
+    margin: 30px 0 75px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 75px;
+  }
+
+  .contact {
+    gap: 25px;
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
+
 <body>
-<div class="wrap">
+<div class="page">
+
 <header>
-<a class="logo" href="#">portfolio.</a>
-<a href="mailto:tuemail@ejemplo.com">Contacto ↗</a>
+  <a class="brand" href="#">matxxd342.</a>
+  <nav class="header-right">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
+<main>
+
 <section class="intro">
-<p>DISEÑO Y DESARROLLO WEB</p>
-<h1>Proyectos seleccionados.</h1>
+  <div class="overline">Independent creative portfolio · 2026</div>
+  <h1>Digital experiences<br>with character.</h1>
+  <p>
+    Diseño y desarrollo web. Exploro ideas, identidades
+    y experiencias digitales a través de proyectos
+    creativos y experimentales.
+  </p>
 </section>
 
-<main class="gallery">
-<a class="art" href="#">
-<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200" alt="Atelier Norte">
-<h2>Atelier Norte</h2>
-<p>Arquitectura e interiorismo</p>
-</a>
+<section id="work">
+  <div class="work-heading">
+    <span>Selected projects</span>
+    <span>2026</span>
+  </div>
 
-<a class="art" href="#">
-<img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200" alt="Maison Serein">
-<h2>Maison Serein</h2>
-<p>Hotel boutique</p>
-</a>
+  <div class="project-list">
 
-<a class="art" href="#">
-<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200" alt="Nexo Fisioterapia">
-<h2>Nexo Fisioterapia</h2>
-<p>Salud y bienestar</p>
-</a>
+    <a class="project active" href="#preview"
+       data-index="0" data-name="Atelier Norte"
+       data-image="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400">
+      <span class="number">01</span>
+      <span class="project-name">Atelier Norte</span>
+      <span class="project-type">Architecture</span>
+      <span class="project-arrow">↗</span>
+    </a>
 
-<a class="art" href="#">
-<img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1200" alt="Otra Lengua">
-<h2>Otra Lengua</h2>
-<p>Escuela de idiomas</p>
-</a>
+    <a class="project" href="#preview"
+       data-index="1" data-name="Maison Serein"
+       data-image="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1400">
+      <span class="number">02</span>
+      <span class="project-name">Maison Serein</span>
+      <span class="project-type">Hospitality</span>
+      <span class="project-arrow">↗</span>
+    </a>
 
-<a class="art" href="#">
-<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200" alt="La Sobremesa">
-<h2>La Sobremesa</h2>
-<p>Restaurante contemporáneo</p>
-</a>
-</main>
+    <a class="project" href="#preview"
+       data-index="2" data-name="Nexo Fisioterapia"
+       data-image="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1400">
+      <span class="number">03</span>
+      <span class="project-name">Nexo Fisioterapia</span>
+      <span class="project-type">Healthcare</span>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a class="project" href="#preview"
+       data-index="3" data-name="Otra Lengua"
+       data-image="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1400">
+      <span class="number">04</span>
+      <span class="project-name">Otra Lengua</span>
+      <span class="project-type">Education</span>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a class="project" href="#preview"
+       data-index="4" data-name="La Sobremesa"
+       data-image="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400">
+      <span class="number">05</span>
+      <span class="project-name">La Sobremesa</span>
+      <span class="project-type">Hospitality</span>
+      <span class="project-arrow">↗</span>
+    </a>
+
+  </div>
+
+  <div class="preview-area" id="preview">
+    <img class="preview-image visible" id="previewImage"
+      src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400"
+      alt="Vista previa del proyecto seleccionado">
+    <span class="preview-label" id="previewLabel">01 — Atelier Norte</span>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About the work.</h2>
+  <p>
+    Me interesa crear experiencias digitales que tengan
+    identidad propia. Cada proyecto es un ejercicio de
+    dirección visual, diseño y desarrollo, buscando
+    soluciones diferentes en lugar de repetir fórmulas.
+    Este espacio reúne proyectos conceptuales y
+    experimentos creativos.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Let's work together.</h2>
+    <p>¿Tienes una idea que quieras desarrollar?</p>
+  </div>
+  <a class="contact-link" href="mailto:tuemail@ejemplo.com">
+    Get in touch ↗
+  </a>
+</section>
 
 <footer>
-<span>Portfolio · 2026</span>
-<span>Proyectos conceptuales</span>
+  <span>© 2026 · matxxd342</span>
+  <span>Designed with intention.</span>
 </footer>
+
+</main>
 </div>
+
+<script>
+const projects = document.querySelectorAll('.project');
+const preview = document.getElementById('previewImage');
+const label = document.getElementById('previewLabel');
+
+let currentImage = preview.src;
+
+function selectProject(project) {
+  const image = project.dataset.image;
+  const name = project.dataset.name;
+  const index = Number(project.dataset.index) + 1;
+
+  projects.forEach(item => item.classList.remove('active'));
+  project.classList.add('active');
+
+  if (image !== currentImage) {
+    preview.classList.remove('visible');
+
+    setTimeout(() => {
+      preview.src = image;
+      currentImage = image;
+      preview.onload = () => preview.classList.add('visible');
+      if (preview.complete) preview.classList.add('visible');
+    }, 180);
+  }
+
+  label.textContent =
+    String(index).padStart(2, '0') + ' — ' + name;
+}
+
+projects.forEach(project => {
+  project.addEventListener('mouseenter', () => {
+    if (window.matchMedia('(hover: hover)').matches) {
+      selectProject(project);
+    }
+  });
+
+  project.addEventListener('click', event => {
+    event.preventDefault();
+    selectProject(project);
+  });
+
+  project.addEventListener('focus', () => selectProject(project));
+});
+</script>
+
 </body>
 </html>
