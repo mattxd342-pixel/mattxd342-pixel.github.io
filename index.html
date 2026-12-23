@@ -3,470 +3,519 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f7f5">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeeDE8">
 <title>Portfolio — Selected Work</title>
-<meta name="description" content="Portfolio de diseño y desarrollo web. Proyectos digitales conceptuales.">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #f7f7f5;
-  --text: #22231f;
-  --muted: #898982;
-  --line: #e5e5df;
-  --accent: #a17b5b;
+:root{
+  --bg:#eeede8;
+  --ink:#24251f;
+  --muted:#77786f;
+  --line:#d8d7cf;
+  --accent:#a16d4d;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-a { color: inherit; text-decoration: none; }
-
-button { font: inherit; }
-
-.page {
-  width: min(100% - 48px, 850px);
-  margin: auto;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,a{font:inherit}
+button{color:inherit}
+a{text-decoration:none;color:inherit}
+.site{max-width:1440px;width:90%;margin:auto}
 
 /* HEADER */
-
-header {
-  height: 85px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
+header{
+  height:82px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
 }
-
-.brand {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -.5px;
+.logo{font-size:18px;font-weight:700;letter-spacing:-1px}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a,.language button{
+  font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer
 }
-
-.header-right {
-  display: flex;
-  gap: 25px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.header-right a:hover { color: var(--text); }
+.nav a:hover,.language button:hover{color:var(--ink)}
+.language{display:flex;gap:8px;align-items:center}
+.language button.active{color:var(--ink);font-weight:700}
 
 /* INTRO */
-
-.intro {
-  padding: 105px 0 95px;
+.intro{padding:75px 0 42px}
+.kicker{font-size:10px;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+.intro h1{
+  font-family:'Playfair Display',serif;font-weight:500;
+  font-size:clamp(43px,7vw,82px);letter-spacing:-3px;
+  line-height:1.04;margin-top:17px
 }
-
-.overline {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
+.intro-bottom{
+  display:flex;justify-content:space-between;align-items:end;
+  margin-top:25px;gap:20px
 }
+.intro-bottom p{max-width:440px;font-size:13px;line-height:1.8;color:var(--muted)}
+.counter{font-size:12px;color:var(--muted);white-space:nowrap}
 
-.intro h1 {
-  font-size: clamp(42px, 7vw, 68px);
-  font-weight: 450;
-  letter-spacing: -3.8px;
-  line-height: 1.08;
+/* GALLERY */
+.gallery{
+  display:grid;grid-template-columns:1fr 300px;gap:55px;
+  align-items:center;padding:25px 0 95px
 }
-
-.intro p {
-  margin-top: 23px;
-  max-width: 430px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
+.stage{position:relative;min-width:0}
+.main-image{
+  position:relative;width:100%;height:clamp(320px,47vw,570px);
+  overflow:hidden;background:#d9d7cf
 }
-
-/* PROJECTS */
-
-.work-heading {
-  display: flex;
-  justify-content: space-between;
-  padding-bottom: 15px;
-  border-bottom: 1px solid var(--line);
-  font-size: 10px;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  color: var(--muted);
+.main-image img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:opacity .35s ease,transform .7s ease
 }
-
-.project-list {
-  position: relative;
+.main-image.changing img{opacity:.25;transform:scale(1.035)}
+.image-overlay{
+  position:absolute;inset:auto 0 0;padding:45px 28px 25px;
+  background:linear-gradient(transparent,rgba(0,0,0,.58));
+  color:white;pointer-events:none
 }
-
-.project {
-  position: relative;
-  min-height: 91px;
-  display: grid;
-  grid-template-columns: 42px 1fr auto;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  cursor: pointer;
-  transition: padding .35s ease;
+.image-overlay span{font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.image-overlay h2{
+  font-family:'Playfair Display',serif;font-weight:500;
+  font-size:clamp(32px,5vw,55px);margin-top:5px
 }
-
-.project:hover,
-.project.active {
-  padding-left: 9px;
+.stage-controls{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:18px
 }
-
-.number {
-  font-size: 11px;
-  color: #aaa99f;
+.arrows{display:flex;gap:9px}
+.circle{
+  width:43px;height:43px;border:1px solid #c9c8c0;border-radius:50%;
+  background:transparent;cursor:pointer;font-size:19px;
+  transition:background .25s,color .25s,transform .25s
 }
-
-.project-name {
-  font-size: clamp(19px, 3vw, 25px);
-  font-weight: 450;
-  letter-spacing: -.8px;
-  transition: color .3s ease;
+.circle:hover{background:var(--ink);color:white;transform:scale(1.06)}
+.progress{display:flex;gap:6px;align-items:center}
+.progress button{
+  border:0;width:19px;height:3px;background:#c9c8c0;cursor:pointer;
+  transition:width .3s,background .3s
 }
+.progress button.active{width:37px;background:var(--ink)}
 
-.project:hover .project-name,
-.project.active .project-name {
-  color: var(--accent);
+/* WHEEL */
+.wheel-side{display:flex;flex-direction:column;align-items:center}
+.wheel-title{
+  width:100%;display:flex;justify-content:space-between;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:20px
 }
-
-.project-type {
-  font-size: 11px;
-  color: var(--muted);
+.wheel{
+  width:270px;height:270px;position:relative;
+  border:1px solid #cecdc5;border-radius:50%;
+  display:grid;place-items:center;
 }
-
-.project-arrow {
-  font-size: 17px;
-  color: #aaa99f;
-  transition: transform .3s ease, color .3s ease;
+.wheel:before{
+  content:"";position:absolute;width:185px;height:185px;
+  border:1px dashed #c9c8bf;border-radius:50%
 }
-
-.project:hover .project-arrow,
-.project.active .project-arrow {
-  color: var(--accent);
-  transform: translate(3px,-3px);
+.wheel-center{
+  width:110px;height:110px;border-radius:50%;
+  background:var(--ink);color:white;display:grid;place-items:center;
+  text-align:center;z-index:2;padding:12px
 }
-
-/* IMAGE PREVIEW */
-
-.preview-area {
-  position: relative;
-  height: 360px;
-  margin: 48px 0 100px;
-  background: #e9e8e3;
-  overflow: hidden;
+.wheel-center small{font-size:9px;letter-spacing:1.5px;color:#c5c2b9}
+.wheel-center strong{font-family:'Playfair Display',serif;font-size:22px;font-weight:500}
+.orbit{
+  position:absolute;inset:0;border-radius:50%;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1)
 }
-
-.preview-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.035);
-  transition: opacity .55s ease, transform .8s ease;
+.orbit-item{
+  position:absolute;left:50%;top:50%;
+  width:62px;height:62px;margin:-31px;
+  border:3px solid var(--bg);border-radius:50%;
+  overflow:hidden;cursor:pointer;padding:0;background:#ddd;
+  transition:box-shadow .3s,scale .3s
 }
-
-.preview-image.visible {
-  opacity: 1;
-  transform: scale(1);
+.orbit-item img{width:100%;height:100%;object-fit:cover}
+.orbit-item.active{box-shadow:0 0 0 2px var(--ink);scale:1.12;z-index:3}
+.wheel-hint{font-size:11px;color:var(--muted);margin-top:20px}
+.selected-info{text-align:center;margin-top:25px}
+.selected-info h3{
+  font-family:'Playfair Display',serif;font-size:25px;font-weight:500
 }
-
-.preview-label {
-  position: absolute;
-  bottom: 18px;
-  left: 20px;
-  color: white;
-  font-size: 12px;
-  text-shadow: 0 1px 8px #0008;
+.selected-info p{font-size:11px;color:var(--muted);margin-top:5px}
+.details-link{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-top:18px;padding:12px 18px;background:var(--ink);
+  color:white;font-size:11px;transition:background .2s
 }
+.details-link:hover{background:var(--accent)}
+.details-link span{font-size:17px}
 
-/* ABOUT */
-
-.about {
-  padding: 0 0 100px;
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 55px;
+/* DETAIL */
+.detail{
+  display:none;border-top:1px solid var(--line);
+  padding:75px 0 90px;scroll-margin-top:30px
 }
+.detail.open{display:block;animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.detail-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.detail-top span{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.close-detail{border:0;background:none;cursor:pointer;font-size:12px;text-decoration:underline}
+.detail h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(38px,6vw,65px)}
+.detail-description{max-width:650px;font-size:14px;line-height:1.9;color:var(--muted);margin:18px 0 35px}
+.detail-image{width:100%;height:clamp(220px,40vw,450px);object-fit:cover}
+.detail-bottom{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:25px}
+.detail-category{font-size:11px;color:var(--muted)}
+.demo-link{font-size:12px;border-bottom:1px solid;padding-bottom:5px}
+.demo-link.disabled{opacity:.4;pointer-events:none}
 
-.about h2 {
-  font-size: 28px;
-  font-weight: 450;
-  letter-spacing: -1px;
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);padding:25px 0 35px;
+  display:flex;justify-content:space-between;font-size:11px;color:var(--muted)
 }
-
-.about p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
+@media(max-width:850px){
+  .gallery{grid-template-columns:1fr;gap:55px}
+  .wheel-side{max-width:390px;width:100%;margin:auto}
+  .wheel{width:245px;height:245px}
+  .wheel:before{width:165px;height:165px}
 }
-
-/* CONTACT */
-
-.contact {
-  border-top: 1px solid var(--line);
-  padding: 65px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
+@media(max-width:550px){
+  .site{width:90%}
+  header{height:70px}
+  .nav{gap:13px}
+  .nav>a{display:none}
+  .intro{padding:65px 0 35px}
+  .intro h1{letter-spacing:-2px}
+  .intro-bottom{align-items:start;flex-direction:column}
+  .main-image{height:340px}
+  .gallery{padding-bottom:65px}
+  .wheel{width:230px;height:230px}
+  .wheel:before{width:155px;height:155px}
+  .orbit-item{width:55px;height:55px;margin:-27.5px}
+  .detail-bottom{align-items:start;flex-direction:column}
 }
-
-.contact h2 {
-  font-size: clamp(28px, 5vw, 42px);
-  font-weight: 450;
-  letter-spacing: -2px;
-}
-
-.contact p {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.contact-link {
-  font-size: 12px;
-  border-bottom: 1px solid var(--text);
-  padding-bottom: 5px;
-}
-
-footer {
-  padding: 22px 0 35px;
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .page { width: calc(100% - 36px); }
-
-  header { height: 72px; }
-
-  .header-right { gap: 15px; }
-
-  .intro { padding: 75px 0 70px; }
-
-  .intro h1 { letter-spacing: -2.5px; }
-
-  .project {
-    min-height: 82px;
-    grid-template-columns: 30px 1fr auto;
-  }
-
-  .project-type { display: none; }
-
-  .preview-area {
-    height: 245px;
-    margin: 30px 0 75px;
-  }
-
-  .about {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding-bottom: 75px;
-  }
-
-  .contact {
-    gap: 25px;
-    align-items: start;
-    flex-direction: column;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 </style>
 </head>
 
 <body>
-<div class="page">
+<div class="site">
 
 <header>
-  <a class="brand" href="#">matxxd342.</a>
-  <nav class="header-right">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+  <a class="logo" href="#">matxxd342.</a>
+  <nav class="nav">
+    <a href="#work" data-i18n="navWork">Proyectos</a>
+    <a href="#about" data-i18n="navAbout">Sobre mí</a>
+    <a href="#contact" data-i18n="navContact">Contacto</a>
+    <div class="language">
+      <button class="active" data-lang="es">ES</button>
+      <span>/</span>
+      <button data-lang="en">EN</button>
+    </div>
   </nav>
 </header>
 
-<main>
-
 <section class="intro">
-  <div class="overline">Independent creative portfolio · 2026</div>
-  <h1>Digital experiences<br>with character.</h1>
-  <p>
-    Diseño y desarrollo web. Exploro ideas, identidades
-    y experiencias digitales a través de proyectos
-    creativos y experimentales.
-  </p>
-</section>
-
-<section id="work">
-  <div class="work-heading">
-    <span>Selected projects</span>
-    <span>2026</span>
-  </div>
-
-  <div class="project-list">
-
-    <a class="project active" href="#preview"
-       data-index="0" data-name="Atelier Norte"
-       data-image="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400">
-      <span class="number">01</span>
-      <span class="project-name">Atelier Norte</span>
-      <span class="project-type">Architecture</span>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="#preview"
-       data-index="1" data-name="Maison Serein"
-       data-image="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1400">
-      <span class="number">02</span>
-      <span class="project-name">Maison Serein</span>
-      <span class="project-type">Hospitality</span>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="#preview"
-       data-index="2" data-name="Nexo Fisioterapia"
-       data-image="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1400">
-      <span class="number">03</span>
-      <span class="project-name">Nexo Fisioterapia</span>
-      <span class="project-type">Healthcare</span>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="#preview"
-       data-index="3" data-name="Otra Lengua"
-       data-image="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1400">
-      <span class="number">04</span>
-      <span class="project-name">Otra Lengua</span>
-      <span class="project-type">Education</span>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="#preview"
-       data-index="4" data-name="La Sobremesa"
-       data-image="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400">
-      <span class="number">05</span>
-      <span class="project-name">La Sobremesa</span>
-      <span class="project-type">Hospitality</span>
-      <span class="project-arrow">↗</span>
-    </a>
-
-  </div>
-
-  <div class="preview-area" id="preview">
-    <img class="preview-image visible" id="previewImage"
-      src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400"
-      alt="Vista previa del proyecto seleccionado">
-    <span class="preview-label" id="previewLabel">01 — Atelier Norte</span>
+  <div class="kicker" data-i18n="kicker">Diseño digital · Desarrollo web</div>
+  <h1 data-i18n="headline">Ideas diferentes.<br>Experiencias digitales.</h1>
+  <div class="intro-bottom">
+    <p data-i18n="introText">
+      Un espacio para explorar la relación entre diseño,
+      tecnología e identidad. Una selección de proyectos
+      digitales con personalidad propia.
+    </p>
+    <span class="counter" id="counter">01 / 05</span>
   </div>
 </section>
 
-<section class="about" id="about">
-  <h2>About the work.</h2>
-  <p>
-    Me interesa crear experiencias digitales que tengan
-    identidad propia. Cada proyecto es un ejercicio de
-    dirección visual, diseño y desarrollo, buscando
-    soluciones diferentes en lugar de repetir fórmulas.
-    Este espacio reúne proyectos conceptuales y
-    experimentos creativos.
+<main id="work">
+  <section class="gallery">
+    <div class="stage">
+      <div class="main-image" id="mainImage">
+        <img id="heroImage" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1500" alt="Vista previa de Atelier Norte">
+        <div class="image-overlay">
+          <span id="heroCategory">01 — Arquitectura</span>
+          <h2 id="heroName">Atelier Norte</h2>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <div class="arrows">
+          <button class="circle" id="prev" aria-label="Proyecto anterior">←</button>
+          <button class="circle" id="next" aria-label="Proyecto siguiente">→</button>
+        </div>
+        <div class="progress" id="progress"></div>
+      </div>
+    </div>
+
+    <aside class="wheel-side">
+      <div class="wheel-title">
+        <span data-i18n="wheelTitle">Explorar proyectos</span>
+        <span>01—05</span>
+      </div>
+      <div class="wheel">
+        <div class="orbit" id="orbit"></div>
+        <div class="wheel-center">
+          <div>
+            <small data-i18n="wheelCenter">SELECCIÓN</small>
+            <strong id="wheelNumber">01</strong>
+          </div>
+        </div>
+      </div>
+      <p class="wheel-hint" data-i18n="wheelHint">Selecciona un punto para explorar</p>
+      <div class="selected-info">
+        <h3 id="selectedName">Atelier Norte</h3>
+        <p id="selectedCategory">Arquitectura e interiorismo</p>
+        <button class="details-link" id="openDetail">
+          <span data-i18n="viewProject">Explorar proyecto</span>
+          <span>↗</span>
+        </button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="detail" id="detail">
+    <div class="detail-top">
+      <span data-i18n="detailLabel">Ficha del proyecto</span>
+      <button class="close-detail" id="closeDetail" data-i18n="close">Cerrar ×</button>
+    </div>
+    <h2 id="detailName">Atelier Norte</h2>
+    <p class="detail-description" id="detailDescription"></p>
+    <img class="detail-image" id="detailImage" src="" alt="">
+    <div class="detail-bottom">
+      <span class="detail-category" id="detailCategory"></span>
+      <a class="demo-link disabled" id="demoLink" href="#" target="_blank" rel="noopener" data-i18n="demoSoon">Demo próximamente</a>
+    </div>
+  </section>
+</main>
+
+<section class="detail" id="about" style="display:block">
+  <div class="detail-top"><span data-i18n="aboutLabel">Acerca de este espacio</span></div>
+  <h2 data-i18n="aboutTitle">Diseñar, explorar,<br>crear algo propio.</h2>
+  <p class="detail-description" data-i18n="aboutText">
+    Este portfolio reúne proyectos conceptuales de diseño y
+    desarrollo web. Cada propuesta explora una identidad visual
+    diferente y busca crear experiencias digitales memorables.
   </p>
 </section>
 
 <section class="contact" id="contact">
-  <div>
-    <h2>Let's work together.</h2>
-    <p>¿Tienes una idea que quieras desarrollar?</p>
-  </div>
-  <a class="contact-link" href="mailto:tuemail@ejemplo.com">
-    Get in touch ↗
-  </a>
+  <div class="detail-top"><span data-i18n="contactLabel">Contacto</span></div>
+  <h2 data-i18n="contactTitle">¿Creamos algo juntos?</h2>
+  <p class="detail-description" data-i18n="contactText">
+    Si tienes una idea o un proyecto en mente, estaré encantado de conocerlo.
+  </p>
+  <a class="demo-link" href="mailto:tuemail@ejemplo.com" data-i18n="emailMe">Escríbeme ↗</a>
 </section>
 
 <footer>
   <span>© 2026 · matxxd342</span>
-  <span>Designed with intention.</span>
+  <span data-i18n="footer">Diseño y desarrollo web</span>
 </footer>
-
-</main>
 </div>
 
 <script>
-const projects = document.querySelectorAll('.project');
-const preview = document.getElementById('previewImage');
-const label = document.getElementById('previewLabel');
+const projects = [
+{
+ name:"Atelier Norte",
+ category:{es:"Arquitectura e interiorismo",en:"Architecture & interiors"},
+ short:{es:"Arquitectura",en:"Architecture"},
+ description:{
+  es:"Un estudio conceptual de arquitectura e interiorismo. Una identidad editorial basada en materiales naturales, composiciones espaciales y fotografía arquitectónica.",
+  en:"A conceptual architecture and interior design studio. An editorial identity built around natural materials, spatial compositions and architectural photography."
+ },
+ image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1500",
+ url:""
+},
+{
+ name:"Maison Serein",
+ category:{es:"Hotel boutique",en:"Boutique hotel"},
+ short:{es:"Hospitalidad",en:"Hospitality"},
+ description:{
+  es:"Una experiencia digital para un hotel boutique mediterráneo. Inspirada en los viajes pausados, la arquitectura cálida y el placer de descubrir nuevos lugares.",
+  en:"A digital experience for a Mediterranean boutique hotel. Inspired by slow travel, warm architecture and the pleasure of discovering new places."
+ },
+ image:"https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1500",
+ url:""
+},
+{
+ name:"Nexo Fisioterapia",
+ category:{es:"Salud y bienestar",en:"Health & wellness"},
+ short:{es:"Bienestar",en:"Wellness"},
+ description:{
+  es:"Una web para un centro de fisioterapia y rehabilitación. Una propuesta clara, cercana y visual, pensada para transmitir confianza y facilitar el acceso a la información.",
+  en:"A website for a physiotherapy and rehabilitation centre. A clear, approachable visual concept designed to communicate trust and make information easy to access."
+ },
+ image:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1500",
+ url:""
+},
+{
+ name:"Otra Lengua",
+ category:{es:"Escuela de idiomas",en:"Language school"},
+ short:{es:"Educación",en:"Education"},
+ description:{
+  es:"Una escuela de idiomas con una identidad dinámica y cercana. Una experiencia multilingüe que convierte el aprendizaje en algo accesible y atractivo.",
+  en:"A language school with a dynamic and welcoming identity. A multilingual experience that makes learning feel accessible and engaging."
+ },
+ image:"https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1500",
+ url:""
+},
+{
+ name:"La Sobremesa",
+ category:{es:"Restaurante contemporáneo",en:"Contemporary restaurant"},
+ short:{es:"Gastronomía",en:"Hospitality"},
+ description:{
+  es:"Una taberna contemporánea donde la identidad gira alrededor de la comida compartida, la conversación y el ambiente cálido de una larga sobremesa.",
+  en:"A contemporary restaurant concept built around shared food, conversation and the warm atmosphere of a long evening around the table."
+ },
+ image:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1500",
+ url:""
+}
+];
 
-let currentImage = preview.src;
+const translations={
+ es:{
+  navWork:"Proyectos",navAbout:"Sobre mí",navContact:"Contacto",
+  kicker:"Diseño digital · Desarrollo web",
+  headline:"Ideas diferentes.<br>Experiencias digitales.",
+  introText:"Un espacio para explorar la relación entre diseño, tecnología e identidad. Una selección de proyectos digitales con personalidad propia.",
+  wheelTitle:"Explorar proyectos",wheelCenter:"SELECCIÓN",
+  wheelHint:"Selecciona un punto para explorar",
+  viewProject:"Explorar proyecto",detailLabel:"Ficha del proyecto",close:"Cerrar ×",
+  demoSoon:"Demo próximamente",aboutLabel:"Acerca de este espacio",
+  aboutTitle:"Diseñar, explorar,<br>crear algo propio.",
+  aboutText:"Este portfolio reúne proyectos conceptuales de diseño y desarrollo web. Cada propuesta explora una identidad visual diferente y busca crear experiencias digitales memorables.",
+  contactLabel:"Contacto",contactTitle:"¿Creamos algo juntos?",
+  contactText:"Si tienes una idea o un proyecto en mente, estaré encantado de conocerlo.",
+  emailMe:"Escríbeme ↗",footer:"Diseño y desarrollo web"
+ },
+ en:{
+  navWork:"Work",navAbout:"About",navContact:"Contact",
+  kicker:"Digital design · Web development",
+  headline:"Distinct ideas.<br>Digital experiences.",
+  introText:"A space exploring the relationship between design, technology and identity. A selection of digital projects with their own personality.",
+  wheelTitle:"Explore projects",wheelCenter:"SELECTED",
+  wheelHint:"Select a point to explore",
+  viewProject:"Explore project",detailLabel:"Project details",close:"Close ×",
+  demoSoon:"Demo coming soon",aboutLabel:"About this space",
+  aboutTitle:"Design, explore,<br>create something unique.",
+  aboutText:"This portfolio brings together conceptual web design and development projects. Each concept explores a different visual identity and aims to create memorable digital experiences.",
+  contactLabel:"Contact",contactTitle:"Let's create something together.",
+  contactText:"Have an idea or a project in mind? I'd love to hear about it.",
+  emailMe:"Send me an email ↗",footer:"Web design & development"
+ }
+};
 
-function selectProject(project) {
-  const image = project.dataset.image;
-  const name = project.dataset.name;
-  const index = Number(project.dataset.index) + 1;
+let current=0;
+let lang="es";
+const orbit=document.getElementById("orbit");
+const heroImage=document.getElementById("heroImage");
+const mainImage=document.getElementById("mainImage");
 
-  projects.forEach(item => item.classList.remove('active'));
-  project.classList.add('active');
-
-  if (image !== currentImage) {
-    preview.classList.remove('visible');
-
-    setTimeout(() => {
-      preview.src = image;
-      currentImage = image;
-      preview.onload = () => preview.classList.add('visible');
-      if (preview.complete) preview.classList.add('visible');
-    }, 180);
-  }
-
-  label.textContent =
-    String(index).padStart(2, '0') + ' — ' + name;
+function buildWheel(){
+ orbit.innerHTML="";
+ projects.forEach((p,i)=>{
+  const angle=(360/projects.length)*i-90;
+  const item=document.createElement("button");
+  item.className="orbit-item";
+  item.setAttribute("aria-label",p.name);
+  item.innerHTML=`<img src="${p.image}" alt="">`;
+  item.style.left=`calc(50% + ${Math.cos(angle*Math.PI/180)*105}px)`;
+  item.style.top=`calc(50% + ${Math.sin(angle*Math.PI/180)*105}px)`;
+  item.addEventListener("click",()=>selectProject(i));
+  orbit.appendChild(item);
+ });
 }
 
-projects.forEach(project => {
-  project.addEventListener('mouseenter', () => {
-    if (window.matchMedia('(hover: hover)').matches) {
-      selectProject(project);
-    }
-  });
+function buildProgress(){
+ const progress=document.getElementById("progress");
+ progress.innerHTML="";
+ projects.forEach((p,i)=>{
+  const b=document.createElement("button");
+  b.setAttribute("aria-label","Proyecto "+(i+1));
+  b.addEventListener("click",()=>selectProject(i));
+  progress.appendChild(b);
+ });
+}
 
-  project.addEventListener('click', event => {
-    event.preventDefault();
-    selectProject(project);
-  });
+function selectProject(index){
+ current=(index+projects.length)%projects.length;
+ const p=projects[current];
+ mainImage.classList.add("changing");
 
-  project.addEventListener('focus', () => selectProject(project));
+ setTimeout(()=>{
+  heroImage.src=p.image;
+  heroImage.alt=p.name;
+  mainImage.classList.remove("changing");
+ },180);
+
+ document.getElementById("heroName").textContent=p.name;
+ document.getElementById("heroCategory").textContent=
+  String(current+1).padStart(2,"0")+" — "+p.short[lang];
+ document.getElementById("selectedName").textContent=p.name;
+ document.getElementById("selectedCategory").textContent=p.category[lang];
+ document.getElementById("counter").textContent=
+  String(current+1).padStart(2,"0")+" / 05";
+ document.getElementById("wheelNumber").textContent=
+  String(current+1).padStart(2,"0");
+
+ [...orbit.children].forEach((el,i)=>el.classList.toggle("active",i===current));
+ [...document.getElementById("progress").children]
+  .forEach((el,i)=>el.classList.toggle("active",i===current));
+
+ document.getElementById("detail").classList.remove("open");
+}
+
+function openDetail(){
+ const p=projects[current];
+ const detail=document.getElementById("detail");
+ document.getElementById("detailName").textContent=p.name;
+ document.getElementById("detailDescription").textContent=p.description[lang];
+ document.getElementById("detailCategory").textContent=p.category[lang];
+ document.getElementById("detailImage").src=p.image;
+ document.getElementById("detailImage").alt=p.name;
+
+ const link=document.getElementById("demoLink");
+ if(p.url){
+  link.href=p.url;
+  link.classList.remove("disabled");
+  link.textContent=lang==="es"?"Visitar web ↗":"Visit website ↗";
+ }else{
+  link.href="#";
+  link.classList.add("disabled");
+  link.textContent=translations[lang].demoSoon;
+ }
+ detail.classList.add("open");
+ detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function setLanguage(language){
+ lang=language;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[lang][key])el.innerHTML=translations[lang][key];
+ });
+ document.querySelectorAll("[data-lang]").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.lang===lang);
+ });
+ selectProject(current);
+}
+
+document.getElementById("prev").addEventListener("click",()=>selectProject(current-1));
+document.getElementById("next").addEventListener("click",()=>selectProject(current+1));
+document.getElementById("openDetail").addEventListener("click",openDetail);
+document.getElementById("closeDetail").addEventListener("click",()=>{
+ document.getElementById("detail").classList.remove("open");
 });
+document.querySelectorAll("[data-lang]").forEach(btn=>{
+ btn.addEventListener("click",()=>setLanguage(btn.dataset.lang));
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")selectProject(current+1);
+ if(e.key==="ArrowLeft")selectProject(current-1);
+});
+buildWheel();
+buildProgress();
+selectProject(0);
 </script>
-
 </body>
 </html>
