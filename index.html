@@ -1,774 +1,116 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f4f0">
-  <title>Portfolio — Diseño digital</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #f5f4f0;
-      --ink: #20201e;
-      --muted: #898780;
-      --line: rgba(32,32,30,.14);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "DM Sans", sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    button, a { font: inherit; }
-    button { color: inherit; }
-
-    .page {
-      width: min(100% - 64px, 1180px);
-      margin: 0 auto;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    header {
-      width: 100%;
-      height: 88px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand {
-      font-family: "Manrope", sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -.7px;
-      text-decoration: none;
-      color: var(--ink);
-      justify-self: start;
-    }
-
-    .header-center {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .header-right {
-      justify-self: end;
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .header-right button,
-    .header-right a {
-      border: 0;
-      background: none;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 11px;
-      cursor: pointer;
-      padding: 8px 0;
-    }
-
-    .language { color: var(--muted) !important; }
-
-    main {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 68px 0 42px;
-      flex: 1;
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 20px;
-    }
-
-    h1 {
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(42px, 7.3vw, 88px);
-      line-height: .98;
-      letter-spacing: -.075em;
-      font-weight: 800;
-      margin: 0;
-      max-width: 900px;
-      text-wrap: balance;
-    }
-
-    h1 span { display: block; }
-
-    .intro {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-      margin: 20px 0 36px;
-      max-width: 360px;
-    }
-
-    .visual {
-      width: min(100%, 760px);
-      height: clamp(230px, 37vw, 410px);
-      position: relative;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: #e8e5de;
-      transition: background .7s ease;
-      isolation: isolate;
-    }
-
-    .visual::before,
-    .visual::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(32,32,30,.12);
-      border-radius: 50%;
-      width: 58%;
-      aspect-ratio: 1;
-      transition: transform 1s ease;
-    }
-
-    .visual::after {
-      width: 42%;
-      border-color: rgba(32,32,30,.09);
-    }
-
-    .visual:hover::before { transform: scale(1.08); }
-    .visual:hover::after { transform: scale(.92); }
-
-    .visual-word {
-      position: relative;
-      z-index: 1;
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(34px, 7vw, 76px);
-      font-weight: 800;
-      letter-spacing: -.08em;
-      line-height: 1;
-      color: rgba(32,32,30,.78);
-      padding: 20px;
-      transition: transform .7s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .visual:hover .visual-word { transform: translateY(-5px); }
-
-    .visual-index {
-      position: absolute;
-      z-index: 2;
-      bottom: 20px;
-      left: 22px;
-      font-size: 9px;
-      letter-spacing: 2px;
-      color: rgba(32,32,30,.55);
-    }
-
-    .visual-mark {
-      position: absolute;
-      z-index: 2;
-      right: 22px;
-      bottom: 18px;
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-size: 15px;
-      color: rgba(32,32,30,.55);
-    }
-
-    .project-info {
-      margin-top: 26px;
-      min-height: 70px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .project-info h2 {
-      margin: 0;
-      font-family: "Manrope", sans-serif;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -.7px;
-    }
-
-    .project-info p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .selector-wrap {
-      width: min(100%, 620px);
-      margin-top: 30px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .selector-label {
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    .selector {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      align-items: center;
-      justify-items: center;
-      gap: 12px;
-      position: relative;
-    }
-
-    /* Línea que conecta los cinco círculos */
-    .selector::before {
-      content: "";
-      position: absolute;
-      height: 1px;
-      left: 10%;
-      right: 10%;
-      top: 50%;
-      background: var(--line);
-      z-index: 0;
-    }
-
-    .project-button {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      position: relative;
-      z-index: 1;
-      transition: transform .35s ease, background .35s ease, border-color .35s ease;
-    }
-
-    .project-button:hover { transform: translateY(-4px); }
-
-    .project-button.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--bg);
-      transform: translateY(-5px);
-    }
-
-    .project-button span {
-      font-family: "Manrope", sans-serif;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: -.5px;
-    }
-
-    .project-button.active::after {
-      content: "";
-      width: 4px;
-      height: 4px;
-      background: var(--ink);
-      border-radius: 50%;
-      position: absolute;
-      bottom: -13px;
-    }
-
-    .more-button {
-      margin-top: 34px;
-      padding: 12px 25px;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: transparent;
-      cursor: pointer;
-      font-size: 11px;
-      transition: background .3s ease, color .3s ease, border .3s ease;
-    }
-
-    .more-button:hover {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    footer {
-      width: 100%;
-      border-top: 1px solid var(--line);
-      min-height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .5px;
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      background: rgba(25,25,23,.35);
-      backdrop-filter: blur(12px);
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .3s ease, visibility .3s ease;
-    }
-
-    .modal.open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-card {
-      background: var(--bg);
-      width: min(100%, 520px);
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 42px;
-      position: relative;
-      border-radius: 4px;
-      text-align: left;
-      transform: translateY(15px);
-      transition: transform .35s ease;
-    }
-
-    .modal.open .modal-card { transform: translateY(0); }
-
-    .close {
-      position: absolute;
-      right: 22px;
-      top: 20px;
-      border: 0;
-      background: none;
-      font-size: 22px;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .modal-kicker {
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .modal-card h3 {
-      font-family: "Manrope", sans-serif;
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -1.5px;
-      margin: 0 0 14px;
-    }
-
-    .modal-card p {
-      color: #77756e;
-      font-size: 13px;
-      line-height: 1.8;
-      margin: 0 0 24px;
-    }
-
-    .version-list {
-      border-top: 1px solid var(--line);
-      margin-top: 25px;
-    }
-
-    .version {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-    }
-
-    .version small { color: var(--muted); }
-
-    .contact-link {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      font-size: 12px;
-    }
-
-    @media (max-width: 600px) {
-      .page { width: min(100% - 34px, 1180px); }
-      header { height: 70px; }
-      .header-center { display: none; }
-      header { grid-template-columns: 1fr 1fr; }
-      main { padding-top: 56px; }
-      h1 { font-size: clamp(42px, 12vw, 66px); }
-      .intro { margin-bottom: 28px; }
-      .visual { height: 260px; }
-      .selector { gap: 4px; }
-      .project-button { width: 54px; height: 54px; }
-      .project-button span { font-size: 11px; }
-      .selector-wrap { margin-top: 26px; }
-      .selector::before {
-        left: 8%;
-        right: 8%;
-      }
-      .modal-card { padding: 34px 25px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
-    }
-  </style>
-</head>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f1eb">
+<title>Portfolio — Diseño con intención</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f1eb;--ink:#20211f;--muted:#777870;--line:rgba(32,33,31,.18);--ease:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+button{font:inherit;color:inherit}.shell{width:min(1360px,calc(100% - 9vw));margin:auto}
+.top{height:78px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.brand{font-family:'Oswald',sans-serif;font-size:17px;letter-spacing:.12em}.top-note{text-align:center;color:var(--muted)}
+.lang{justify-self:end;border:1px solid var(--line);border-radius:30px;padding:9px 14px;background:transparent;font-size:10px;letter-spacing:.12em;cursor:pointer}
+.intro{text-align:center;padding:35px 0 12px}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.intro h1{font-family:'Oswald',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,5vw,62px);line-height:.95;letter-spacing:.01em;margin:12px 0 0}
+.intro h1 span{color:#99968d}
+.stage{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 0 24px;min-height:0}
+.project-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.project-title{font-family:'Oswald',sans-serif;font-weight:400;font-size:clamp(32px,4.2vw,58px);line-height:1;letter-spacing:.005em;text-transform:uppercase;margin:0 0 8px}
+.project-desc{font-size:13px;line-height:1.65;color:#62635e;max-width:520px;margin:0 auto}
+.hero-frame{width:min(860px,100%);height:clamp(240px,43vh,440px);margin:20px auto 0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent}
+.hero-frame img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:opacity .35s,transform .8s var(--ease)}
+.hero-frame.changing img{opacity:.15;transform:scale(.985)}
+.hero-index{position:absolute;bottom:8px;right:8px;background:rgba(243,241,235,.88);padding:8px 11px;font-size:9px;letter-spacing:.15em}
+.actions{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:18px}
+.pill{background:transparent;border:1px solid var(--ink);border-radius:30px;padding:12px 19px;text-transform:uppercase;letter-spacing:.12em;font-size:9px;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.pill:hover,.pill:focus-visible{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.selector-wrap{width:min(850px,100%);margin:12px auto 0;padding:17px 0 12px;border-top:1px solid var(--line)}
+.selector-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.selector-head span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.selector{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,3vw,34px)}
+.project-pick{background:none;border:0;padding:0;cursor:pointer;text-align:center;min-width:0;opacity:.48;transition:opacity .3s,transform .3s}
+.project-pick:hover,.project-pick.active{opacity:1;transform:translateY(-5px)}
+.pick-disc{width:clamp(48px,5.2vw,66px);height:clamp(48px,5.2vw,66px);border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e8e5dc;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.04em;transition:background .3s,border .3s,color .3s}
+.project-pick.active .pick-disc{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pick-name{display:block;margin-top:7px;font-size:8px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.footer{padding:16px 0 25px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.08em}
+.overlay{position:fixed;inset:0;background:rgba(19,20,19,.58);backdrop-filter:blur(10px);z-index:10;display:none;align-items:center;justify-content:center;padding:3vh 3vw}
+.overlay.open{display:flex}.modal{width:min(1080px,100%);max-height:94vh;overflow:auto;background:var(--paper);position:relative;box-shadow:0 25px 90px rgba(0,0,0,.2);animation:rise .4s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.modal-top{padding:20px 26px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.modal-top small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;font-size:20px;cursor:pointer}
+.modal-body{padding:26px}.modal-heading{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}
+.modal-heading h2{font:400 clamp(34px,5vw,56px)/.95 'Oswald',sans-serif;text-transform:uppercase;margin:0}
+.modal-heading p{max-width:300px;color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.versions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.version{border:1px solid var(--line);background:transparent;padding:9px 13px;border-radius:30px;font-size:9px;letter-spacing:.08em;cursor:pointer}
+.version.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gallery figure{margin:0;min-height:180px;background:#e9e6de;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gallery figure:first-child{grid-column:span 2;min-height:260px}
+.gallery img{width:100%;height:100%;max-height:430px;object-fit:contain;display:block;transition:transform .7s var(--ease)}
+.gallery figure:not(:first-child) img{max-height:260px}.gallery figure:hover img{transform:scale(1.015)}
+.modal-foot{padding:17px 26px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}
+.modal-foot button{background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;cursor:pointer;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:700px){.shell{width:calc(100% - 32px)}.top{height:66px;grid-template-columns:1fr auto}.top-note{display:none}.intro{padding-top:27px}.intro h1{font-size:42px}.stage{padding-top:18px}.hero-frame{height:clamp(210px,42vh,340px);margin-top:16px}.project-title{font-size:40px}.project-desc{font-size:12px;max-width:330px}.selector-wrap{margin-top:15px}.selector{gap:clamp(7px,2.4vw,16px)}.pick-disc{width:clamp(42px,11vw,56px);height:clamp(42px,11vw,56px);font-size:12px}.pick-name{font-size:7px;letter-spacing:0}.actions{gap:8px}.pill{padding:11px 13px;font-size:8px}.footer{gap:10px;flex-wrap:wrap}.modal-body{padding:18px 14px}.modal-top{padding:15px}.modal-heading{display:block}.modal-heading p{margin-top:10px}.gallery{gap:7px}.gallery figure{min-height:120px}.gallery figure:first-child{min-height:180px}.gallery figure:not(:first-child) img{max-height:150px}.modal-foot{padding:15px;gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
 <body>
-  <div class="page">
-    <header>
-      <a class="brand" href="#">M.</a>
-      <div class="header-center" id="headerCenter">Digital design portfolio</div>
-      <div class="header-right">
-        <button id="contactBtn">Contacto</button>
-        <button class="language" id="languageBtn">ES / EN</button>
-      </div>
-    </header>
-
-    <main>
-      <p class="eyebrow" id="eyebrow">Portfolio seleccionado · 2026</p>
-      <h1 id="headline"><span>DISEÑO</span><span>CON INTENCIÓN.</span></h1>
-      <p class="intro" id="intro">Experiencias digitales con identidad propia. Diseño, concepto y desarrollo web.</p>
-
-      <section class="visual" id="visual" aria-label="Vista previa del proyecto">
-        <span class="visual-word" id="visualWord">ATELIER NORTE</span>
-        <span class="visual-index" id="visualIndex">01 — 05</span>
-        <span class="visual-mark" id="visualMark">Selected work</span>
-      </section>
-
-      <div class="project-info">
-        <h2 id="projectName">ATELIER NORTE</h2>
-        <p id="projectCategory">Arquitectura · Interiorismo</p>
-      </div>
-
-      <section class="selector-wrap">
-        <div class="selector-label" id="selectorLabel">Explorar proyectos</div>
-        <div class="selector">
-          <button class="project-button active" data-index="0" aria-label="Atelier Norte" aria-pressed="true"><span>AN</span></button>
-          <button class="project-button" data-index="1" aria-label="Maison Serein" aria-pressed="false"><span>MS</span></button>
-          <button class="project-button" data-index="2" aria-label="Nexo Fisioterapia" aria-pressed="false"><span>NF</span></button>
-          <button class="project-button" data-index="3" aria-label="Otra Lengua" aria-pressed="false"><span>OL</span></button>
-          <button class="project-button" data-index="4" aria-label="La Sobremesa" aria-pressed="false"><span>LS</span></button>
-        </div>
-      </section>
-
-      <button class="more-button" id="moreBtn">Más información</button>
-    </main>
-
-    <footer id="footerText">Diseño independiente · Portfolio conceptual</footer>
-  </div>
-
-  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <button class="close" aria-label="Cerrar" id="closeProject">×</button>
-      <div class="modal-kicker" id="modalKicker">Proyecto seleccionado</div>
-      <h3 id="modalTitle">Atelier Norte</h3>
-      <p id="modalDescription"></p>
-      <div class="version-list" id="versionList"></div>
-    </div>
-  </div>
-
-  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
-    <div class="modal-card">
-      <button class="close" aria-label="Cerrar" id="closeContact">×</button>
-      <div class="modal-kicker" id="contactKicker">Hablemos</div>
-      <h3 id="contactTitle">¿Creamos algo?</h3>
-      <p id="contactDescription">Si tienes una idea o un proyecto en mente, puedes escribirme.</p>
-      <a class="contact-link" href="mailto:tuemail@ejemplo.com">tuemail@ejemplo.com</a>
-    </div>
-  </div>
-
-  <script>
-    const projects = [
-      {
-        name: "ATELIER NORTE",
-        category: {
-          es: "Arquitectura · Interiorismo",
-          en: "Architecture · Interiors"
-        },
-        short: "ATELIER NORTE",
-        color: "#e5e1d8",
-        description: {
-          es: "Un estudio conceptual de arquitectura e interiorismo. Una identidad visual editorial, serena y centrada en el espacio, los materiales y la luz.",
-          en: "A conceptual architecture and interior design studio. A calm, editorial visual identity focused on space, materials and light."
-        },
-        versions: ["Atelier Norte — V08"]
-      },
-      {
-        name: "MAISON SEREIN",
-        category: {
-          es: "Hospitalidad · Hotel boutique",
-          en: "Hospitality · Boutique hotel"
-        },
-        short: "MAISON SEREIN",
-        color: "#e8dfd3",
-        description: {
-          es: "Un concepto de hotel boutique mediterráneo. Una experiencia digital cálida, evocadora y con inspiración editorial de viaje.",
-          en: "A Mediterranean boutique hotel concept. A warm, evocative digital experience inspired by travel editorials."
-        },
-        versions: ["Maison Serein — V02", "Maison Serein — V07"]
-      },
-      {
-        name: "NEXO FISIOTERAPIA",
-        category: {
-          es: "Salud · Fisioterapia",
-          en: "Health · Physiotherapy"
-        },
-        short: "NEXO",
-        color: "#dce3df",
-        description: {
-          es: "Una identidad digital cercana y clara para un centro de fisioterapia y rehabilitación. Diseñada para facilitar la información y el contacto.",
-          en: "A clear and approachable digital identity for a physiotherapy and rehabilitation centre. Designed to make information and contact easy."
-        },
-        versions: ["Nexo Fisioterapia — V02"]
-      },
-      {
-        name: "OTRA LENGUA",
-        category: {
-          es: "Educación · Idiomas",
-          en: "Education · Languages"
-        },
-        short: "OTRA LENGUA",
-        color: "#e4e1d9",
-        description: {
-          es: "Una escuela de idiomas con una experiencia digital dinámica, accesible y multilingüe, pensada para conectar con nuevos estudiantes.",
-          en: "A language school with a dynamic, accessible and multilingual digital experience, designed to connect with new students."
-        },
-        versions: ["Otra Lengua — ES / EN"]
-      },
-      {
-        name: "LA SOBREMESA",
-        category: {
-          es: "Gastronomía · Restauración",
-          en: "Food · Restaurant"
-        },
-        short: "LA SOBREMESA",
-        color: "#e5d8d0",
-        description: {
-          es: "Una taberna contemporánea donde la identidad visual gira alrededor de la conversación, la comida compartida y el placer de quedarse un rato más.",
-          en: "A contemporary tavern whose visual identity revolves around conversation, shared food and the pleasure of staying a little longer."
-        },
-        versions: ["La Sobremesa — V03", "La Sobremesa — Premium V01"]
-      }
-    ];
-
-    let current = 0;
-    let english = false;
-
-    const $ = id => document.getElementById(id);
-    const visual = $("visual");
-
-    const translations = {
-      es: {
-        header: "Digital design portfolio",
-        eyebrow: "Portfolio seleccionado · 2026",
-        headline: "<span>DISEÑO</span><span>CON INTENCIÓN.</span>",
-        intro: "Experiencias digitales con identidad propia. Diseño, concepto y desarrollo web.",
-        selector: "Explorar proyectos",
-        more: "Más información",
-        contact: "Contacto",
-        footer: "Diseño independiente · Portfolio conceptual",
-        visualMark: "Selected work",
-        modalKicker: "Proyecto seleccionado",
-        versionLabel: "Versión conceptual",
-        contactKicker: "Hablemos",
-        contactTitle: "¿Creamos algo?",
-        contactDescription: "Si tienes una idea o un proyecto en mente, puedes escribirme.",
-        close: "Cerrar"
-      },
-      en: {
-        header: "Digital design portfolio",
-        eyebrow: "Selected portfolio · 2026",
-        headline: "<span>DESIGN</span><span>WITH INTENTION.</span>",
-        intro: "Digital experiences with their own identity. Design, concept and web development.",
-        selector: "Explore projects",
-        more: "More information",
-        contact: "Contact",
-        footer: "Independent design · Concept portfolio",
-        visualMark: "Selected work",
-        modalKicker: "Selected project",
-        versionLabel: "Concept version",
-        contactKicker: "Let's talk",
-        contactTitle: "Shall we create something?",
-        contactDescription: "If you have an idea or a project in mind, feel free to get in touch.",
-        close: "Close"
-      }
-    };
-
-    function selectProject(index) {
-      current = index;
-      const project = projects[index];
-      const lang = english ? "en" : "es";
-
-      $("projectName").textContent = project.name;
-      $("projectCategory").textContent = project.category[lang];
-      $("visualWord").textContent = project.short;
-      $("visualIndex").textContent =
-        String(index + 1).padStart(2, "0") + " — 05";
-
-      visual.style.background = project.color;
-
-      document.querySelectorAll(".project-button").forEach((button, i) => {
-        button.classList.toggle("active", i === index);
-        button.setAttribute("aria-pressed", i === index ? "true" : "false");
-      });
-
-      $("projectName").animate(
-        [
-          { opacity: .35, transform: "translateY(5px)" },
-          { opacity: 1, transform: "translateY(0)" }
-        ],
-        { duration: 380, easing: "ease-out" }
-      );
-    }
-
-    function updateLanguage() {
-      const lang = english ? "en" : "es";
-      const t = translations[lang];
-
-      document.documentElement.lang = lang;
-      $("headerCenter").textContent = t.header;
-      $("eyebrow").textContent = t.eyebrow;
-      $("headline").innerHTML = t.headline;
-      $("intro").textContent = t.intro;
-      $("selectorLabel").textContent = t.selector;
-      $("moreBtn").textContent = t.more;
-      $("contactBtn").textContent = t.contact;
-      $("footerText").textContent = t.footer;
-      $("visualMark").textContent = t.visualMark;
-      $("modalKicker").textContent = t.modalKicker;
-      $("contactKicker").textContent = t.contactKicker;
-      $("contactTitle").textContent = t.contactTitle;
-      $("contactDescription").textContent = t.contactDescription;
-      $("closeProject").setAttribute("aria-label", t.close);
-      $("closeContact").setAttribute("aria-label", t.close);
-      $("languageBtn").textContent = english ? "EN / ES" : "ES / EN";
-
-      document.querySelectorAll(".project-button").forEach((button, i) => {
-        button.setAttribute("aria-label", projects[i].name);
-      });
-
-      selectProject(current);
-    }
-
-    document.querySelectorAll(".project-button").forEach(button => {
-      button.addEventListener("click", () => {
-        selectProject(Number(button.dataset.index));
-      });
-    });
-
-    function openModal(id) {
-      $(id).classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal(id) {
-      $(id).classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    $("moreBtn").addEventListener("click", () => {
-      const project = projects[current];
-      const lang = english ? "en" : "es";
-      const t = translations[lang];
-
-      $("modalTitle").textContent = project.name;
-      $("modalDescription").textContent = project.description[lang];
-      $("modalKicker").textContent = t.modalKicker;
-
-      $("versionList").innerHTML = project.versions.map(version =>
-        `<div class="version"><span>${version}</span><small>${t.versionLabel}</small></div>`
-      ).join("");
-
-      openModal("projectModal");
-    });
-
-    $("contactBtn").addEventListener("click", () => {
-      openModal("contactModal");
-    });
-
-    $("closeProject").addEventListener("click", () => {
-      closeModal("projectModal");
-    });
-
-    $("closeContact").addEventListener("click", () => {
-      closeModal("contactModal");
-    });
-
-    document.querySelectorAll(".modal").forEach(modal => {
-      modal.addEventListener("click", event => {
-        if (event.target === modal) closeModal(modal.id);
-      });
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeModal("projectModal");
-        closeModal("contactModal");
-      }
-    });
-
-    $("languageBtn").addEventListener("click", () => {
-      english = !english;
-      updateLanguage();
-    });
-
-    /* Navegación con flechas izquierda y derecha */
-    document.addEventListener("keydown", event => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-
-      if (
-        $("projectModal").classList.contains("open") ||
-        $("contactModal").classList.contains("open")
-      ) return;
-
-      if (event.target.matches("input, textarea, select")) return;
-
-      event.preventDefault();
-
-      if (event.key === "ArrowRight") {
-        selectProject((current + 1) % projects.length);
-      } else {
-        selectProject((current - 1 + projects.length) % projects.length);
-      }
-    });
-
-    selectProject(0);
-    updateLanguage();
-  </script>
-</body>
-</html>
+<header class="top shell"><div class="brand">M / PORTFOLIO</div><div class="top-note" data-i18n="top">SELECCIÓN DE PROYECTOS · 2026</div><button class="lang" id="lang">ES / EN</button></header>
+<main class="shell">
+<section class="intro"><div class="eyebrow" data-i18n="eyebrow">DISEÑO WEB · DIRECCIÓN VISUAL · EXPERIENCIAS DIGITALES</div><h1 data-i18n="headline">Diseño <span>con intención.</span></h1></section>
+<section class="stage" aria-live="polite">
+<div class="project-kicker" id="kicker">01 / ARQUITECTURA · INTERIORISMO</div><h2 class="project-title" id="title">Atelier Norte</h2><p class="project-desc" id="desc"></p>
+<div class="hero-frame" id="hero-frame"><img id="hero" src="assets/atelier-norte-01.webp" alt="Vista previa de Atelier Norte"><span class="hero-index" id="heroindex">01 — 06</span></div>
+<div class="actions"><button class="pill" id="details" data-i18n="details">Más información</button><button class="pill" id="images" data-i18n="images">Ver imágenes</button></div>
+</section>
+<section class="selector-wrap"><div class="selector-head"><span data-i18n="select">SELECCIONA UN PROYECTO</span><span id="count">01 / 06</span></div><div class="selector" id="selector"></div></section>
+</main>
+<footer class="footer shell"><span>© 2026 · PORTFOLIO CONCEPTUAL</span><span data-i18n="foot">DISEÑADO CON INTENCIÓN</span></footer>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Detalle del proyecto"><article class="modal">
+<div class="modal-top"><small id="modal-kicker">PROJECT / 01</small><button class="close" id="close" aria-label="Cerrar">×</button></div>
+<div class="modal-body"><div class="modal-heading"><h2 id="modal-title">Atelier Norte</h2><p id="modal-desc"></p></div><div class="versions" id="versions"></div><div class="gallery" id="gallery"></div></div>
+<div class="modal-foot"><span data-i18n="demo">Proyecto conceptual. Las imágenes muestran distintas vistas del diseño.</span><button id="modal-close" data-i18n="back">Volver al portfolio</button></div>
+</article></div>
+<script>
+const projects=[
+{id:'atelier-norte',name:'Atelier Norte',short:'AN',category:'Arquitectura · Interiorismo',desc:'Un estudio conceptual de arquitectura e interiorismo. Materiales honestos, luz y espacios que respiran.',hero:1,versions:[{label:'V08 · Editorial',files:[1,2,3,4,5]}]},
+{id:'maison-serein',name:'Maison Serein',short:'MS',category:'Hotel boutique · Hospitality',desc:'Un refugio mediterráneo imaginado desde el viaje lento, la luz cálida y el lujo sin esfuerzo.',hero:2,versions:[{label:'V02 · Original',files:[1,2,3]},{label:'V07 · Minimal Travel Mood',files:[4,5,6,7,8]}]},
+{id:'nexo-fisioterapia',name:'Nexo Fisioterapia',short:'NF',category:'Salud · Movimiento',desc:'Una identidad digital cercana y clara para un centro conceptual de fisioterapia y rehabilitación.',hero:1,versions:[{label:'V02 · Web principal',files:[1,2,3,4,5]}]},
+{id:'atelier-vivo',name:'Atelier Vivo',short:'AV',category:'Educación · Artes',desc:'Una escuela de artes donde danza, música y teatro conviven en una identidad expresiva y contemporánea.',hero:1,versions:[{label:'V04 · Warm Grey',files:[1,2,3,4,5]}]},
+{id:'otra-lengua',name:'Otra Lengua',short:'OL',category:'Educación · Idiomas',desc:'Una escuela de idiomas optimista, dinámica y bilingüe. Diseñada para invitar a hablar y conectar.',hero:1,versions:[{label:'ES · Español',files:[1]},{label:'EN · English',files:[2,3,4]}]},
+{id:'la-sobremesa',name:'La Sobremesa',short:'LS',category:'Restauración · Hospitality',desc:'Una taberna contemporánea construida alrededor de la cocina para compartir, la conversación y las sobremesas largas.',hero:1,versions:[{label:'V03 · Original',files:[1,5]},{label:'Premium V01 · Dark',files:[2,3,4,6]}]}
+];
+let active=0,versionIndex=0,lang='es';const $=id=>document.getElementById(id);
+const asset=(p,n)=>`assets/${p.id}-${String(n).padStart(2,'0')}.webp`;
+const tr={es:{top:'SELECCIÓN DE PROYECTOS · 2026',eyebrow:'DISEÑO WEB · DIRECCIÓN VISUAL · EXPERIENCIAS DIGITALES',headline:'Diseño <span>con intención.</span>',details:'Más información',images:'Ver imágenes',select:'SELECCIONA UN PROYECTO',foot:'DISEÑADO CON INTENCIÓN',demo:'Proyecto conceptual. Las imágenes muestran distintas vistas del diseño.',back:'Volver al portfolio'},en:{top:'SELECTED WORK · 2026',eyebrow:'WEB DESIGN · ART DIRECTION · DIGITAL EXPERIENCES',headline:'Design <span>with intention.</span>',details:'More information',images:'View images',select:'SELECT A PROJECT',foot:'DESIGNED WITH INTENTION',demo:'Concept project. Images show different views of the design.',back:'Back to portfolio'}};
+function renderSelector(){
+ $('selector').innerHTML=projects.map((p,i)=>`<button class="project-pick ${i===active?'active':''}" data-index="${i}" aria-label="${p.name}" aria-pressed="${i===active}"><span class="pick-disc">${p.short}</span><span class="pick-name">${p.name}</span></button>`).join('');
+ document.querySelectorAll('.project-pick').forEach(b=>b.addEventListener('click',()=>setActive(+b.dataset.index)));
+}
+function setActive(i){
+ active=(i+projects.length)%projects.length;const p=projects[active];
+ $('kicker').textContent=`0${active+1} / ${p.category.toUpperCase()}`;$('title').textContent=p.name;$('desc').textContent=p.desc;
+ const frame=$('hero-frame');frame.classList.add('changing');const img=$('hero');img.onload=()=>frame.classList.remove('changing');img.src=asset(p,p.hero);img.alt=`Vista previa de ${p.name}`;
+ $('heroindex').textContent=`0${active+1} — 06`;$('count').textContent=`0${active+1} / 06`;renderSelector();
+}
+function openModal(){versionIndex=0;renderModal();$('overlay').classList.add('open');document.body.style.overflow='hidden';$('close').focus();}
+function renderModal(){
+ const p=projects[active],v=p.versions[versionIndex];$('modal-kicker').textContent=`PROJECT / 0${active+1}`;$('modal-title').textContent=p.name;$('modal-desc').textContent=p.desc;
+ $('versions').innerHTML=p.versions.map((x,i)=>`<button class="version ${i===versionIndex?'active':''}" data-v="${i}">${x.label}</button>`).join('');
+ document.querySelectorAll('.version').forEach(b=>b.addEventListener('click',()=>{versionIndex=+b.dataset.v;renderModal()}));
+ $('gallery').innerHTML=v.files.map((n,i)=>`<figure><img src="${asset(p,n)}" alt="${p.name} — captura ${n}" loading="${i===0?'eager':'lazy'}"></figure>`).join('');
+}
+function closeModal(){$('overlay').classList.remove('open');document.body.style.overflow='';}
+$('details').addEventListener('click',openModal);$('images').addEventListener('click',openModal);
+$('close').addEventListener('click',closeModal);$('modal-close').addEventListener('click',closeModal);
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='ArrowRight'&&!$('overlay').classList.contains('open'))setActive(active+1);if(e.key==='ArrowLeft'&&!$('overlay').classList.contains('open'))setActive(active-1)});
+$('lang').addEventListener('click',()=>{lang=lang==='es'?'en':'es';document.documentElement.lang=lang;$('lang').textContent=lang==='es'?'ES / EN':'EN / ES';document.querySelectorAll('[data-i18n]').forEach(el=>el.innerHTML=tr[lang][el.dataset.i18n]);});
+renderSelector();setActive(0);
+</script></body></html>
